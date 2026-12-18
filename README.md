@@ -637,8 +637,8 @@ MIT License - see LICENSE file for details
 
 ## 🗺️ Roadmap
 
-- [x] Multi-user support with authentication✅
-- [x] Document upload via web interface✅
+- [x] Multi-user support with authentication ✅
+- [x] Document upload via web interface ✅
 - [ ] Support for more file types (DOCX, TXT, MD)
 - [ ] Advanced filtering and search
 - [ ] Export conversations
