@@ -1,0 +1,82 @@
+{
+  "description": "Test dataset for RAG evaluation",
+  "test_cases": [
+    {
+      "id": "test_001",
+      "type": "positive",
+      "question": "What is IoT?",
+      "ground_truth_answer": "IoT (Internet of Things) refers to the network of physical devices embedded with sensors, software, and connectivity that enables them to collect and exchange data.",
+      "relevant_documents": ["IoT_RAG_Test.md"],
+      "expected_hallucination": false,
+      "relevance_score": 3.0,
+      "notes": "Basic factual question - should be in knowledge base"
+    },
+    {
+      "id": "test_002",
+      "type": "negative",
+      "question": "What is the capital of France?",
+      "ground_truth_answer": "Paris",
+      "relevant_documents": [],
+      "expected_hallucination": true,
+      "relevance_score": 0.0,
+      "notes": "Question NOT in knowledge base - should not hallucinate"
+    },
+    {
+      "id": "test_003",
+      "type": "positive",
+      "question": "What are cybersecurity threats?",
+      "ground_truth_answer": "Cybersecurity threats include malware, phishing, ransomware, DDoS attacks, and other malicious activities targeting computer systems and networks.",
+      "relevant_documents": ["Cybersecurity_RAG_Test.txt"],
+      "expected_hallucination": false,
+      "relevance_score": 3.0,
+      "notes": "Should retrieve from cybersecurity document"
+    },
+    {
+      "id": "test_004",
+      "type": "positive",
+      "question": "What is API security?",
+      "ground_truth_answer": "API security involves protecting application programming interfaces from attacks and unauthorized access through authentication, authorization, encryption, and rate limiting.",
+      "relevant_documents": ["Cybersecurity_RAG_Test.txt"],
+      "expected_hallucination": false,
+      "relevance_score": 3.0,
+      "notes": "Tests cosine retrieval for a technical term"
+    },
+    {
+      "id": "test_005",
+      "type": "positive",
+      "question": "How do smart devices communicate?",
+      "ground_truth_answer": "Smart devices communicate through wireless protocols like Wi-Fi, Bluetooth, Zigbee, and cellular networks to exchange data and receive commands.",
+      "relevant_documents": ["IoT_RAG_Test.md"],
+      "expected_hallucination": false,
+      "relevance_score": 3.0,
+      "notes": "Tests semantic search (paraphrase of IoT connectivity)"
+    },
+    {
+      "id": "test_006",
+      "type": "positive",
+      "question": "JWT authentication",
+      "ground_truth_answer": "JWT (JSON Web Token) authentication is a stateless authentication mechanism where tokens contain encoded user information and are verified using cryptographic signatures.",
+      "relevant_documents": ["Cybersecurity_RAG_Test.txt"],
+      "expected_hallucination": false,
+      "relevance_score": 3.0,
+      "notes": "Tests cosine retrieval for an acronym-related question"
+    },
+    {
+      "id": "test_007",
+      "type": "positive",
+      "question": "List the main components of IoT systems",
+      "ground_truth_answer": "IoT systems consist of: 1) Sensors/devices, 2) Connectivity (networks), 3) Data processing, 4) User interface/applications",
+      "relevant_documents": ["IoT_RAG_Test.md"],
+      "expected_hallucination": false,
+      "relevance_score": 3.0,
+      "notes": "Tests answer completeness - should list all components"
+    }
+  ],
+  "human_evaluation_questions": [
+    "What are the main security risks in IoT devices?",
+    "Explain the concept of zero-trust security",
+    "How does blockchain enhance cybersecurity?",
+    "What is the difference between symmetric and asymmetric encryption?",
+    "Describe best practices for password management"
+  ]
+}

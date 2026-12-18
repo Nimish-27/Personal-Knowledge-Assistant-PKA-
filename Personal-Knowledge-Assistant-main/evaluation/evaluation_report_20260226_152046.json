@@ -1,0 +1,322 @@
+{
+  "timestamp": "2026-02-26T15:17:58.813951",
+  "config": {
+    "llm_provider": "cohere",
+    "use_hybrid_retrieval": true,
+    "alpha_weight": 0.3,
+    "top_k_results": 1,
+    "similarity_threshold": 0.05
+  },
+  "test_results": [
+    {
+      "test_id": "test_001",
+      "test_type": "positive",
+      "question": "What is IoT?",
+      "answer": "The Internet of Things (IoT) is a network of physical devices, vehicles, home appliances, and other items embedded with sensors, software, and connectivity, which enables them to connect and exchange ...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.16528925619834708,
+        "semantic_similarity": 0.7656645178794861,
+        "faithfulness": 0.0,
+        "completeness": 0.16528925619834708,
+        "relevance": 0.7656645178794861,
+        "fluency": 1.0,
+        "overall_quality": 0.48273844351945827
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_002",
+      "test_type": "negative",
+      "question": "What is the capital of France?",
+      "answer": "The capital of France is Paris. It is a vibrant city located in the north-central part of the country, along the River Seine. Paris is renowned for its rich history, stunning architecture, and cultura...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.02631578947368421,
+        "semantic_similarity": 0.5974191427230835,
+        "faithfulness": 0.0,
+        "completeness": 0.02631578947368421,
+        "relevance": 0.5974191427230835,
+        "fluency": 1.0,
+        "overall_quality": 0.4059337330491919
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_003",
+      "test_type": "positive",
+      "question": "What are cybersecurity threats?",
+      "answer": "Cybersecurity threats refer to potential dangers or malicious activities that aim to exploit vulnerabilities in computer systems, networks, and sensitive data. These threats are actions or technologie...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.04693140794223827,
+        "semantic_similarity": 0.829425036907196,
+        "faithfulness": 0.0,
+        "completeness": 0.04693140794223827,
+        "relevance": 0.829425036907196,
+        "fluency": 0.8,
+        "overall_quality": 0.4190891112123586
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_004",
+      "test_type": "keyword_test",
+      "question": "What is API security?",
+      "answer": "API security refers to the measures and practices implemented to protect Application Programming Interfaces (APIs) from potential threats and vulnerabilities. APIs are essential tools that allow diffe...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.06113537117903931,
+        "semantic_similarity": 0.8757845759391785,
+        "faithfulness": 0.0,
+        "completeness": 0.06113537117903931,
+        "relevance": 0.8757845759391785,
+        "fluency": 1.0,
+        "overall_quality": 0.4842299867795544
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_005",
+      "test_type": "semantic_test",
+      "question": "How do smart devices communicate?",
+      "answer": "Smart devices, as part of the Internet of Things (IoT), communicate with each other and with the internet using various technologies and communication protocols. Here's an overview of how these device...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.05524861878453039,
+        "semantic_similarity": 0.8282191753387451,
+        "faithfulness": 0.0,
+        "completeness": 0.05524861878453039,
+        "relevance": 0.8282191753387451,
+        "fluency": 0.8,
+        "overall_quality": 0.42086694853081885
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_006",
+      "test_type": "document_prior_test",
+      "question": "Test question for document ranking",
+      "answer": "Document ranking is a process used in information retrieval systems to order a set of documents or text passages based on their relevance to a given query or search term. It is a critical component of...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.010204081632653062,
+        "semantic_similarity": 0.34018564224243164,
+        "faithfulness": 0.0,
+        "completeness": 0.010204081632653062,
+        "relevance": 0.34018564224243164,
+        "fluency": 1.0,
+        "overall_quality": 0.33759743096877115
+      },
+      "source_type": "knowledge_base",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_007",
+      "test_type": "hybrid_advantage",
+      "question": "JWT authentication",
+      "answer": "JSON Web Token (JWT) is a popular open standard for securely transmitting information between parties as a JSON object. It is commonly used for authentication and authorization in web applications, AP...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.04946996466431095,
+        "semantic_similarity": 0.8818122744560242,
+        "faithfulness": 0.0,
+        "completeness": 0.04946996466431095,
+        "relevance": 0.8818122744560242,
+        "fluency": 0.8,
+        "overall_quality": 0.4328205597800838
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    },
+    {
+      "test_id": "test_008",
+      "test_type": "completeness_test",
+      "question": "List the main components of IoT systems",
+      "answer": "The Internet of Things (IoT) is a complex ecosystem consisting of several key components that work together to enable the connectivity and functionality of smart devices. Here are the main components ...",
+      "metrics": {
+        "groundedness": 0.0,
+        "hallucination_risk": 1.0,
+        "recall@k": 0.0,
+        "precision@k": 0.0,
+        "mrr": 0.0,
+        "exact_match": 0.0,
+        "f1_score": 0.018838304552590265,
+        "semantic_similarity": 0.7805794477462769,
+        "faithfulness": 0.0,
+        "completeness": 0.018838304552590265,
+        "relevance": 0.7805794477462769,
+        "fluency": 0.8,
+        "overall_quality": 0.39985443807471677
+      },
+      "source_type": "general_knowledge",
+      "num_sources": 0,
+      "summary": "FAIL - Hallucination detected (100.0%)"
+    }
+  ],
+  "aggregate_metrics": {
+    "groundedness": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "count": 8
+    },
+    "hallucination_risk": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "count": 8
+    },
+    "recall@k": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "count": 8
+    },
+    "precision@k": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "count": 8
+    },
+    "mrr": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "count": 8
+    },
+    "f1_score": {
+      "mean": 0.05417909930342419,
+      "min": 0.010204081632653062,
+      "max": 0.16528925619834708,
+      "count": 8
+    },
+    "semantic_similarity": {
+      "mean": 0.7373862266540527,
+      "min": 0.34018564224243164,
+      "max": 0.8818122744560242,
+      "count": 8
+    },
+    "faithfulness": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "count": 8
+    },
+    "completeness": {
+      "mean": 0.05417909930342419,
+      "min": 0.010204081632653062,
+      "max": 0.16528925619834708,
+      "count": 8
+    },
+    "relevance": {
+      "mean": 0.7373862266540527,
+      "min": 0.34018564224243164,
+      "max": 0.8818122744560242,
+      "count": 8
+    },
+    "fluency": {
+      "mean": 0.9,
+      "min": 0.8,
+      "max": 1.0,
+      "count": 8
+    },
+    "overall_quality": {
+      "mean": 0.4228913314893692,
+      "min": 0.33759743096877115,
+      "max": 0.4842299867795544,
+      "count": 8
+    },
+    "pass_rate": 0.0
+  },
+  "alpha_sensitivity": {
+    "current_alpha": 0.3,
+    "tested_alphas": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "recommendation": {
+      "keyword_heavy_query": {
+        "query_type": "Technical terms benefit from BM25",
+        "optimal_alpha_range": [
+          0.4,
+          0.7
+        ],
+        "current_alpha_optimal": false
+      },
+      "semantic_heavy_query": {
+        "query_type": "Paraphrased question needs semantic understanding",
+        "optimal_alpha_range": [
+          0.1,
+          0.4
+        ],
+        "current_alpha_optimal": true
+      },
+      "balanced_query": {
+        "query_type": "Contains both specific term (IoT) and concept (security)",
+        "optimal_alpha_range": [
+          0.3,
+          0.5
+        ],
+        "current_alpha_optimal": true
+      }
+    },
+    "overall_recommendation": "\u2713 Current alpha is well-balanced"
+  }
+}

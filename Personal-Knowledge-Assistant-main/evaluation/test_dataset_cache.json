@@ -1,0 +1,188 @@
+{
+  "dataset_name": "Cache Performance Test Dataset",
+  "version": "1.0",
+  "description": "Test cases designed to evaluate Redis cache performance and behavior",
+  "created_date": "2026-03-11",
+  "test_cases": [
+    {
+      "id": "cache_001",
+      "category": "knowledge_base",
+      "question": "What is machine learning?",
+      "ground_truth_answer": "Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed.",
+      "expected_sources": ["intro", "fundamentals"],
+      "test_type": "repeated_query",
+      "notes": "Common query - should benefit significantly from caching"
+    },
+    {
+      "id": "cache_002",
+      "category": "knowledge_base",
+      "question": "Explain neural networks",
+      "ground_truth_answer": "Neural networks are computing systems inspired by biological neural networks that process information using interconnected nodes or neurons.",
+      "expected_sources": ["neural_nets", "deep_learning"],
+      "test_type": "repeated_query",
+      "notes": "Frequently asked technical question"
+    },
+    {
+      "id": "cache_003",
+      "category": "knowledge_base",
+      "question": "What are the types of machine learning?",
+      "ground_truth_answer": "The main types are supervised learning, unsupervised learning, and reinforcement learning.",
+      "expected_sources": ["ml_types", "fundamentals"],
+      "test_type": "repeated_query",
+      "notes": "Categorical question - good for cache testing"
+    },
+    {
+      "id": "cache_004",
+      "category": "general",
+      "question": "What is the capital of France?",
+      "ground_truth_answer": "Paris is the capital of France.",
+      "expected_sources": [],
+      "test_type": "repeated_query",
+      "notes": "General knowledge - tests cache for non-KB queries"
+    },
+    {
+      "id": "cache_005",
+      "category": "general",
+      "question": "How many days in a week?",
+      "ground_truth_answer": "There are 7 days in a week.",
+      "expected_sources": [],
+      "test_type": "repeated_query",
+      "notes": "Simple question - fast cache retrieval expected"
+    },
+    {
+      "id": "cache_006",
+      "category": "knowledge_base",
+      "question": "What is deep learning?",
+      "ground_truth_answer": "Deep learning is a subset of machine learning that uses neural networks with multiple layers to learn hierarchical representations of data.",
+      "expected_sources": ["deep_learning", "neural_nets"],
+      "test_type": "repeated_query",
+      "notes": "Technical query with multiple relevant sources"
+    },
+    {
+      "id": "cache_007",
+      "category": "knowledge_base",
+      "question": "Explain supervised learning",
+      "ground_truth_answer": "Supervised learning is a type of machine learning where models learn from labeled training data to make predictions.",
+      "expected_sources": ["ml_types", "supervised"],
+      "test_type": "repeated_query",
+      "notes": "Specific ML concept"
+    },
+    {
+      "id": "cache_008",
+      "category": "knowledge_base",
+      "question": "What is the difference between AI and ML?",
+      "ground_truth_answer": "AI is the broader concept of machines being able to carry out tasks intelligently, while ML is a subset of AI focused on learning from data.",
+      "expected_sources": ["intro", "fundamentals"],
+      "test_type": "repeated_query",
+      "notes": "Comparative question - common in FAQs"
+    },
+    {
+      "id": "cache_009",
+      "category": "general",
+      "question": "Who invented the telephone?",
+      "ground_truth_answer": "Alexander Graham Bell is credited with inventing the telephone.",
+      "expected_sources": [],
+      "test_type": "repeated_query",
+      "notes": "Historical fact - general knowledge"
+    },
+    {
+      "id": "cache_010",
+      "category": "knowledge_base",
+      "question": "What are training and testing datasets?",
+      "ground_truth_answer": "Training datasets are used to train machine learning models, while testing datasets are used to evaluate model performance on unseen data.",
+      "expected_sources": ["data_preparation", "fundamentals"],
+      "test_type": "repeated_query",
+      "notes": "Practical ML concepts"
+    },
+    {
+      "id": "cache_011",
+      "category": "knowledge_base",
+      "question": "What is overfitting in machine learning?",
+      "ground_truth_answer": "Overfitting occurs when a model learns the training data too well, including noise, and performs poorly on new data.",
+      "expected_sources": ["model_evaluation", "common_issues"],
+      "test_type": "repeated_query",
+      "notes": "Common ML problem - frequently searched"
+    },
+    {
+      "id": "cache_012",
+      "category": "general",
+      "question": "What is the speed of light?",
+      "ground_truth_answer": "The speed of light in vacuum is approximately 299,792,458 meters per second.",
+      "expected_sources": [],
+      "test_type": "repeated_query",
+      "notes": "Physics constant - general knowledge"
+    },
+    {
+      "id": "cache_013",
+      "category": "knowledge_base",
+      "question": "Explain gradient descent",
+      "ground_truth_answer": "Gradient descent is an optimization algorithm used to minimize the loss function by iteratively moving in the direction of steepest descent.",
+      "expected_sources": ["optimization", "algorithms"],
+      "test_type": "repeated_query",
+      "notes": "Technical algorithm explanation"
+    },
+    {
+      "id": "cache_014",
+      "category": "knowledge_base",
+      "question": "What is a confusion matrix?",
+      "ground_truth_answer": "A confusion matrix is a table used to evaluate classification model performance by showing true positives, false positives, true negatives, and false negatives.",
+      "expected_sources": ["evaluation", "metrics"],
+      "test_type": "repeated_query",
+      "notes": "Evaluation metric - commonly referenced"
+    },
+    {
+      "id": "cache_015",
+      "category": "general",
+      "question": "How many continents are there?",
+      "ground_truth_answer": "There are 7 continents on Earth.",
+      "expected_sources": [],
+      "test_type": "repeated_query",
+      "notes": "Geography - simple general knowledge"
+    },
+    {
+      "id": "cache_016",
+      "category": "case_sensitivity",
+      "question": "WHAT IS MACHINE LEARNING?",
+      "ground_truth_answer": "Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed.",
+      "expected_sources": ["intro", "fundamentals"],
+      "test_type": "case_variation",
+      "notes": "Same as cache_001 but uppercase - tests cache normalization"
+    },
+    {
+      "id": "cache_017",
+      "category": "case_sensitivity",
+      "question": "what is machine learning?",
+      "ground_truth_answer": "Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed.",
+      "expected_sources": ["intro", "fundamentals"],
+      "test_type": "case_variation",
+      "notes": "Same as cache_001 but lowercase - tests cache normalization"
+    },
+    {
+      "id": "cache_018",
+      "category": "whitespace",
+      "question": "  What is machine learning?  ",
+      "ground_truth_answer": "Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed.",
+      "expected_sources": ["intro", "fundamentals"],
+      "test_type": "whitespace_variation",
+      "notes": "Same as cache_001 but with extra whitespace - tests cache normalization"
+    },
+    {
+      "id": "cache_019",
+      "category": "knowledge_base",
+      "question": "What is reinforcement learning?",
+      "ground_truth_answer": "Reinforcement learning is a type of machine learning where an agent learns to make decisions by taking actions and receiving rewards or penalties.",
+      "expected_sources": ["ml_types", "reinforcement"],
+      "test_type": "repeated_query",
+      "notes": "ML paradigm - commonly asked"
+    },
+    {
+      "id": "cache_020",
+      "category": "knowledge_base",
+      "question": "What is transfer learning?",
+      "ground_truth_answer": "Transfer learning is a technique where a model trained on one task is reused as a starting point for a model on a different but related task.",
+      "expected_sources": ["advanced", "techniques"],
+      "test_type": "repeated_query",
+      "notes": "Advanced ML concept"
+    }
+  ]
+}

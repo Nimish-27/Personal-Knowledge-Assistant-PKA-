@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Main frame -->
+  <rect x="48" y="80" width="416" height="352" rx="24" fill="#E3F2FD" stroke="#2196F3" stroke-width="8"/>
+  
+  <!-- Mountains/landscape -->
+  <path d="M 80 360 L 180 260 L 280 340 L 360 240 L 480 360 L 480 408 Q 480 432 456 432 L 72 432 Q 48 432 48 408 L 48 360 L 80 360 Z" fill="#66BB6A"/>
+  
+  <path d="M 48 360 L 120 280 L 200 340 L 280 260 L 360 320 L 360 408 Q 360 432 336 432 L 72 432 Q 48 432 48 408 Z" fill="#4CAF50"/>
+  
+  <!-- Sun/moon -->
+  <circle cx="380" cy="160" r="36" fill="#FFD54F"/>
+  
+  <!-- Inner frame border -->
+  <rect x="80" y="112" width="352" height="272" rx="8" fill="none" stroke="#90CAF9" stroke-width="4"/>
+</svg>

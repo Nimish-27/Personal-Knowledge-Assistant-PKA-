@@ -1,0 +1,2164 @@
+{
+  "study_metadata": {
+    "timestamp": "2026-03-15T20:30:23.765669",
+    "description": "Systematic ablation study of PKA components",
+    "baseline_config": {
+      "llm_provider": "cohere",
+      "use_hybrid_retrieval": true,
+      "alpha_weight": 0.3,
+      "top_k_results": 1,
+      "similarity_threshold": 0.05,
+      "enable_reflection": false,
+      "enable_document_prior": false,
+      "chunk_size": 500,
+      "chunk_overlap": 50
+    }
+  },
+  "ablation_results": [
+    {
+      "config_name": "BASELINE",
+      "description": "Current optimal configuration with all features enabled",
+      "config_overrides": {},
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 10.39396619796753,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03264737129211426,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to compromise the confidentiality, integrity, and availability of data and systems.\n2. Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware is malicious software designed to infiltrate and damage systems, including viruses, worms, and ransomware.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overwhelm systems with traffic, rendering them inaccessible.\n- MitM attacks involve intercepting and potentially altering communication between two parties.\n- These threats can have severe consequences, leading to data breaches, financial loss, and disruption of critical services.",
+          "num_sources": 1,
+          "groundedness": 0.3333333333333333,
+          "hallucination_risk": 0.6666666666666667,
+          "answer_relevance": 0.8124239444732666,
+          "context_precision": 0.5,
+          "response_time": 5.2674174308776855,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.039956092834472656,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.07073473930358887,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.06666666666666667,
+        "avg_hallucination_risk": 0.9333333333333333,
+        "avg_answer_relevance": 0.22230831235647203,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 15.80472183227539,
+        "avg_response_time": 3.160944366455078
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "NO_HYBRID_RETRIEVAL",
+      "description": "Disable hybrid retrieval - use semantic search only",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": false
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.04629254341125488,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.02989983558654785,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts aimed at compromising the security and integrity of computer systems, networks, and data. \n\n**KEY POINTS:**\n1. Cybersecurity threats encompass a range of malicious activities, including malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n2. These threats target sensitive information, often seeking to access, modify, or destroy it.\n\n**ADDITIONAL CONTEXT:**\n- Malware is a broad term for malicious software like viruses, worms, and ransomware, which can infect and damage systems.\n- Phishing involves tricking individuals into providing sensitive data through deceptive emails or websites.\n- DoS attacks overwhelm systems with traffic, rendering them inaccessible.\n- MitM attacks involve intercepting and potentially altering communication between two parties.\n- Cybersecurity threats are a significant concern due to their potential impact on individuals, organizations, and critical infrastructure.",
+          "num_sources": 1,
+          "groundedness": 0.4444444444444444,
+          "hallucination_risk": 0.5555555555555556,
+          "answer_relevance": 0.8283854126930237,
+          "context_precision": 0.5,
+          "response_time": 4.541624069213867,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.034542083740234375,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.03359413146972656,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.08888888888888888,
+        "avg_hallucination_risk": 0.9111111111111111,
+        "avg_answer_relevance": 0.22550060600042343,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 4.685952663421631,
+        "avg_response_time": 0.9371905326843262
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "BM25_ONLY",
+      "description": "Use only BM25 sparse retrieval (alpha=1.0)",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": true,
+        "ALPHA_WEIGHT": 1.0
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "The Internet of Things (IoT) is a network of interconnected physical devices that can communicate and exchange data over the internet. \n\n**KEY POINTS:**\n- IoT involves various devices such as sensors, smart appliances, wearable technology, and industrial equipment.\n\n**ADDITIONAL CONTEXT:**\n- These devices are equipped with sensors to gather data from their surroundings, connectivity modules to transmit data, data processing capabilities for analysis, and user interfaces for interaction.\n- IoT finds applications in numerous areas, including smart homes, healthcare, industrial automation, and agriculture, offering benefits like automation, improved efficiency, real-time monitoring, and cost savings. However, it also presents challenges related to security, data privacy, and device compatibility.",
+          "num_sources": 1,
+          "groundedness": 0.2,
+          "hallucination_risk": 0.8,
+          "answer_relevance": 0.7647875547409058,
+          "context_precision": 0.5,
+          "response_time": 75.4158411026001,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "Paris is the capital of France.\n\n**KEY POINTS:**\n- Paris is the political, economic, and cultural center of France.\n\n**ADDITIONAL CONTEXT:**\n- It is located in the north-central part of the country on the River Seine and is one of Europe's major cities, renowned for its architecture, culture, and history.\n- Paris has been a major settlement for over two millennia, dating back to the Parisii tribe in the 3rd century BC.",
+          "num_sources": 1,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.6029855608940125,
+          "context_precision": 0.5,
+          "response_time": 63.64610695838928,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to compromise the security and integrity of computer systems, networks, and sensitive data.\n\n**KEY POINTS:**\n- These threats aim to exploit vulnerabilities in digital systems and can have severe consequences.\n\n**ADDITIONAL CONTEXT:**\n1. **Malware**: This includes viruses, worms, and ransomware, which are designed to infiltrate and damage systems, often by stealing data, disrupting operations, or demanding ransom.\n2. **Phishing**: A deceptive tactic where attackers pose as trustworthy entities to trick individuals into revealing sensitive information, such as login credentials or personal details.\n3. **Denial-of-Service (DoS) Attacks**: Overloading a system with traffic to make it unavailable to legitimate users.\n4. **Man-in-the-Middle (MitM) Attacks**: Intercepting and potentially altering communication between two parties, allowing attackers to steal information or manipulate data.\n5. **Other Threats**: Cybersecurity also involves guarding against insider threats, social engineering attacks, and emerging threats like advanced persistent threats (APTs) and zero-day exploits.",
+          "num_sources": 1,
+          "groundedness": 0.25,
+          "hallucination_risk": 0.75,
+          "answer_relevance": 0.851442813873291,
+          "context_precision": 0.5,
+          "response_time": 131.04044771194458,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.035103559494018555,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 75.05281114578247,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.09,
+        "avg_hallucination_risk": 0.9099999999999999,
+        "avg_answer_relevance": 0.4771080702543259,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.6,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 345.19031047821045,
+        "avg_response_time": 69.03806209564209
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "ALPHA_10",
+      "description": "Hybrid retrieval with alpha=0.1 (BM25=10%, Semantic=90%)",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": true,
+        "ALPHA_WEIGHT": 0.1
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.04321479797363281,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.030138015747070312,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to compromise the confidentiality, integrity, and availability of data and systems.\n2. Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware is malicious software designed to infiltrate and damage systems, including viruses, worms, and ransomware.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overwhelm systems with traffic, rendering them inaccessible to legitimate users.\n- MitM attacks involve intercepting and potentially altering communication between two parties.\n- These threats can have severe consequences, leading to data breaches, financial loss, and disruption of critical services.",
+          "num_sources": 1,
+          "groundedness": 0.3333333333333333,
+          "hallucination_risk": 0.6666666666666667,
+          "answer_relevance": 0.8113396167755127,
+          "context_precision": 0.5,
+          "response_time": 6.248542070388794,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.0324556827545166,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.029096364974975586,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.06666666666666667,
+        "avg_hallucination_risk": 0.9333333333333333,
+        "avg_answer_relevance": 0.22209144681692122,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 6.383446931838989,
+        "avg_response_time": 1.276689386367798
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "ALPHA_30",
+      "description": "Hybrid retrieval with alpha=0.3 (BM25=30%, Semantic=70%)",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": true,
+        "ALPHA_WEIGHT": 0.3
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.03517317771911621,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03457379341125488,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts aimed at compromising the security and integrity of computer systems, networks, and data. \n\n**KEY POINTS:**\n1. Cybersecurity threats can take many forms, including malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n2. These threats are designed to exploit vulnerabilities in systems and networks to gain unauthorized access, steal sensitive information, or disrupt services.\n\n**ADDITIONAL CONTEXT:**\n- Malware is a broad term for malicious software like viruses, worms, and ransomware, which can infect and damage systems.\n- Phishing involves tricking individuals into providing sensitive data through deceptive emails or websites.\n- DoS attacks overwhelm a system's resources, making it inaccessible to legitimate users.\n- MitM attacks involve an attacker secretly intercepting and potentially altering communication between two parties.",
+          "num_sources": 1,
+          "groundedness": 0.375,
+          "hallucination_risk": 0.625,
+          "answer_relevance": 0.8362658619880676,
+          "context_precision": 0.5,
+          "response_time": 4.4651219844818115,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03615880012512207,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.03054523468017578,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.075,
+        "avg_hallucination_risk": 0.925,
+        "avg_answer_relevance": 0.22707669585943221,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 4.6015729904174805,
+        "avg_response_time": 0.9203145980834961
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "ALPHA_50",
+      "description": "Hybrid retrieval with alpha=0.5 (BM25=50%, Semantic=50%)",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": true,
+        "ALPHA_WEIGHT": 0.5
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "The Internet of Things (IoT) is a network of interconnected physical devices that can collect and share data over the internet.\n\n**KEY POINTS:**\n- IoT involves various devices such as sensors, smart appliances, wearable technology, and industrial equipment.\n\n**ADDITIONAL CONTEXT:**\n- These devices are equipped with sensors to gather data from their surroundings, connectivity to transmit data, data processing capabilities for analysis, and user interfaces for interaction.\n- IoT finds applications in smart homes, healthcare monitoring, industrial automation, and smart agriculture, offering benefits like automation, efficiency improvements, real-time monitoring, and cost savings.\n- However, challenges include security risks, data privacy issues, and device compatibility concerns.",
+          "num_sources": 1,
+          "groundedness": 0.2,
+          "hallucination_risk": 0.8,
+          "answer_relevance": 0.7707082629203796,
+          "context_precision": 0.5,
+          "response_time": 3.8552119731903076,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03556990623474121,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and data.\n\n**KEY POINTS:**\n- These threats aim to compromise the confidentiality, integrity, and availability of information and digital assets.\n\n**ADDITIONAL CONTEXT:**\n- Common types of cyber threats include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n- Malware is malicious software designed to infiltrate and damage systems, while phishing involves tricking individuals into providing sensitive information.\n- DoS attacks aim to overload systems, rendering them inaccessible, and MitM attacks involve intercepting communication between two parties.\n- Cybersecurity measures such as firewalls, antivirus software, encryption, and multi-factor authentication are employed to defend against these threats.",
+          "num_sources": 1,
+          "groundedness": 0.6666666666666666,
+          "hallucination_risk": 0.33333333333333337,
+          "answer_relevance": 0.824629545211792,
+          "context_precision": 0.5,
+          "response_time": 4.598827362060547,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.0314333438873291,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.03351235389709473,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.17333333333333334,
+        "avg_hallucination_risk": 0.8266666666666668,
+        "avg_answer_relevance": 0.36702729761600494,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.4,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 8.55455493927002,
+        "avg_response_time": 1.7109109878540039
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "ALPHA_70",
+      "description": "Hybrid retrieval with alpha=0.7 (BM25=70%, Semantic=30%)",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": true,
+        "ALPHA_WEIGHT": 0.7
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "The Internet of Things (IoT) is a network of interconnected physical devices that can collect, exchange, and process data over the internet.\n\n**KEY POINTS:**\n- IoT involves various devices such as sensors, smart appliances, wearable technology, and industrial equipment.\n\n**ADDITIONAL CONTEXT:**\n- These devices are equipped with sensors to gather data from their surroundings, connectivity modules to transmit data, and processing capabilities for analysis.\n- IoT systems also provide user interfaces for human interaction and control.",
+          "num_sources": 1,
+          "groundedness": 0.25,
+          "hallucination_risk": 0.75,
+          "answer_relevance": 0.9202964305877686,
+          "context_precision": 0.5,
+          "response_time": 2.637491464614868,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03355145454406738,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to compromise the security of computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Common cybersecurity threats include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware encompasses viruses, worms, and ransomware, which can infect systems and cause damage or steal data.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks aim to overload systems, making them unavailable to legitimate users.\n- MitM attacks involve intercepting and potentially altering communication between two parties.",
+          "num_sources": 1,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.8280019760131836,
+          "context_precision": 0.5,
+          "response_time": 3.7546801567077637,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.037329912185668945,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "Smart devices in the Internet of Things (IoT) ecosystem communicate through various connectivity technologies, enabling them to exchange data and interact with each other. \n\n**KEY POINTS:**\n1. Wireless Communication Protocols: Smart devices often use wireless protocols such as Wi-Fi, Bluetooth, Zigbee, Z-Wave, and cellular networks (like 4G LTE or 5G) to transmit data over short or long distances.\n2. IP-based Communication: Many IoT devices are IP-enabled, allowing them to communicate using standard internet protocols. This includes sending and receiving data packets over the internet, just like any other internet-connected device.\n3. Mesh Networking: Some IoT devices form mesh networks, where each device acts as a node that can relay data to and from other devices in the network, ensuring robust and efficient communication.\n\n**ADDITIONAL CONTEXT:**\n- Wi-Fi and Bluetooth are commonly used for local communication between devices in close proximity, while cellular networks provide wide-area connectivity for devices that need to communicate over longer distances.\n- Zigbee and Z-Wave are low-power wireless protocols often used in home automation systems, allowing devices like smart lights, thermostats, and sensors to communicate with each other and a central hub.\n- IP-based communication enables IoT devices to connect to cloud platforms, where data can be processed, analyzed, and used for various applications, such as remote monitoring and control, data analytics, and automation.",
+          "num_sources": 1,
+          "groundedness": 0.3333333333333333,
+          "hallucination_risk": 0.6666666666666667,
+          "answer_relevance": 0.7287272214889526,
+          "context_precision": 0.5,
+          "response_time": 168.78409790992737,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.11666666666666665,
+        "avg_hallucination_risk": 0.8833333333333334,
+        "avg_answer_relevance": 0.5228129863739014,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.6,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 175.24715089797974,
+        "avg_response_time": 35.049430179595944
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "ALPHA_90",
+      "description": "Hybrid retrieval with alpha=0.9 (BM25=90%, Semantic=10%)",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": true,
+        "ALPHA_WEIGHT": 0.9
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "The Internet of Things (IoT) is a network of interconnected physical devices that can collect, exchange, and analyze data. \n\n**KEY POINTS:**\n- IoT involves various devices such as sensors, smart appliances, wearable technology, and industrial equipment.\n- These devices are connected to the internet, enabling data collection and communication.\n\n**ADDITIONAL CONTEXT:**\nThe IoT ecosystem consists of several key components:\n1. Sensors: These devices capture data from the surrounding environment, such as temperature, motion, or light.\n2. Connectivity: This enables data transfer between devices and servers, often utilizing wireless technologies like Wi-Fi, Bluetooth, or cellular networks.\n3. Data Processing: Collected data is analyzed to extract meaningful insights and trigger actions.\n4. User Interface: This component allows users to interact with the IoT system, providing control and feedback.",
+          "num_sources": 1,
+          "groundedness": 0.125,
+          "hallucination_risk": 0.875,
+          "answer_relevance": 0.8273842334747314,
+          "context_precision": 0.5,
+          "response_time": 4.188100337982178,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.0341646671295166,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n- These threats aim to gain unauthorized access, disrupt services, or steal confidential information.\n- Common types of cyber threats include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n1. **Malware:** This is a broad term for various forms of malicious software, including viruses, worms, and ransomware. Malware can infect systems, allowing attackers to take control, steal data, or disrupt operations.\n2. **Phishing:** Phishing attacks involve tricking individuals into providing sensitive information, such as login credentials or financial details, through deceptive emails, websites, or messages.\n3. **Denial-of-Service (DoS):** DoS attacks overwhelm a system's resources, making it unavailable to legitimate users. Attackers achieve this by flooding the target with massive amounts of traffic or requests.\n4. **Man-in-the-Middle (MitM):** In MitM attacks, attackers intercept communication between two parties, allowing them to eavesdrop, manipulate, or steal sensitive data being transmitted.",
+          "num_sources": 1,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.8466794490814209,
+          "context_precision": 0.5,
+          "response_time": 6.553205251693726,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03380560874938965,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "Smart devices communicate through various connectivity technologies that enable data exchange between devices and with the internet.\n\n**KEY POINTS:**\n- Common connectivity methods include Wi-Fi, Bluetooth, Zigbee, Z-Wave, and cellular networks (such as 4G or 5G).\n- These technologies allow devices to send and receive data, ensuring they can interact and share information.\n\n**ADDITIONAL CONTEXT:**\n1. **Wi-Fi:** Many smart devices connect to Wi-Fi networks, allowing them to access the internet and communicate with other devices on the same network. Wi-Fi provides a high-speed and reliable connection, making it suitable for data-intensive tasks.\n2. **Bluetooth:** Bluetooth is a wireless technology commonly used for short-range communication between devices. It is often employed for connecting peripherals like keyboards, speakers, and wearables to smartphones or computers.\n3. **Zigbee and Z-Wave:** These are low-power wireless communication protocols designed specifically for IoT devices. They are used in home automation systems, offering reliable and secure connectivity for smart home devices.\n4. **Cellular Networks:** Smart devices can also utilize cellular networks, such as 4G LTE or 5G, to connect to the internet and communicate. This is particularly useful for mobile devices and applications that require connectivity on the go.",
+          "num_sources": 1,
+          "groundedness": 0.08333333333333333,
+          "hallucination_risk": 0.9166666666666666,
+          "answer_relevance": 0.7867705821990967,
+          "context_precision": 0.5,
+          "response_time": 6.533220052719116,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.041666666666666664,
+        "avg_hallucination_risk": 0.9583333333333334,
+        "avg_answer_relevance": 0.5195747137069702,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.6,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 17.342495918273926,
+        "avg_response_time": 3.468499183654785
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "TOP_K_1",
+      "description": "Retrieve top 1 documents instead of baseline",
+      "config_overrides": {
+        "TOP_K_RESULTS": 1
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.04052615165710449,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03025341033935547,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to compromise the confidentiality, integrity, and availability of data and systems.\n2. Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware is malicious software designed to infiltrate and damage systems, including viruses, worms, and ransomware.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overwhelm systems with traffic, rendering them inaccessible.\n- MitM attacks involve intercepting and potentially altering communication between two parties.\n\nUnderstanding these threats is crucial for implementing effective security measures and safeguarding digital assets.",
+          "num_sources": 1,
+          "groundedness": 0.4444444444444444,
+          "hallucination_risk": 0.5555555555555556,
+          "answer_relevance": 0.8016194701194763,
+          "context_precision": 0.5,
+          "response_time": 4.9468653202056885,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.030436992645263672,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.029027700424194336,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.08888888888888888,
+        "avg_hallucination_risk": 0.9111111111111111,
+        "avg_answer_relevance": 0.22014741748571395,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 5.0771095752716064,
+        "avg_response_time": 1.0154219150543213
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "TOP_K_3",
+      "description": "Retrieve top 3 documents instead of baseline",
+      "config_overrides": {
+        "TOP_K_RESULTS": 3
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.045343875885009766,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03413987159729004,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats, also known as cyber threats, are malicious activities or attempts to exploit vulnerabilities in computer systems, networks, or digital technologies.\n\n**KEY POINTS:**\n- These threats aim to compromise data, disrupt services, or gain unauthorized access to sensitive information.\n- Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\nThe provided context outlines several types of cyber threats, each with its own characteristics and objectives:\n- **Malware:** This includes viruses, worms, and ransomware, which are designed to infiltrate and damage systems.\n- **Phishing:** A deceptive tactic to trick individuals into revealing confidential information through fake communications.\n- **Denial-of-Service (DoS):** Overloads systems or networks, rendering them inaccessible to legitimate users.\n- **Man-in-the-Middle (MitM):** Involves intercepting and potentially altering communication between two parties without their knowledge.",
+          "num_sources": 1,
+          "groundedness": 0.5714285714285714,
+          "hallucination_risk": 0.4285714285714286,
+          "answer_relevance": 0.8097323179244995,
+          "context_precision": 0.5,
+          "response_time": 81.38461399078369,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03773784637451172,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.03500938415527344,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.11428571428571428,
+        "avg_hallucination_risk": 0.8857142857142858,
+        "avg_answer_relevance": 0.2217699870467186,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 81.53684496879578,
+        "avg_response_time": 16.307368993759155
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "TOP_K_5",
+      "description": "Retrieve top 5 documents instead of baseline",
+      "config_overrides": {
+        "TOP_K_RESULTS": 5
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.04221606254577637,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.036672353744506836,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to compromise the security of computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n- These threats aim to exploit vulnerabilities in digital systems.\n- They can lead to unauthorized access, data breaches, and disruption of services.\n\n**ADDITIONAL CONTEXT:**\n1. **Types of Threats:**\n   - Malware: This includes viruses, worms, and ransomware, which can infect systems and cause damage or steal data.\n   - Phishing: A social engineering technique where attackers trick individuals into providing sensitive information through fake emails or websites.\n   - Denial-of-Service (DoS) Attacks: Overloading a system with traffic to make it unavailable to legitimate users.\n   - Man-in-the-Middle (MitM) Attacks: Intercepting and potentially altering communication between two parties.\n2. **Impact:** Cybersecurity threats can have severe consequences, including financial loss, identity theft, disruption of services, and damage to an organization's reputation.\n3. **Prevention:** Organizations employ various security measures like firewalls, antivirus software, encryption, and multi-factor authentication to protect against these threats.",
+          "num_sources": 1,
+          "groundedness": 0.2,
+          "hallucination_risk": 0.8,
+          "answer_relevance": 0.8412863612174988,
+          "context_precision": 0.5,
+          "response_time": 4.8889381885528564,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.034839630126953125,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.03835034370422363,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.04,
+        "avg_hallucination_risk": 0.96,
+        "avg_answer_relevance": 0.22808079570531845,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 5.041016578674316,
+        "avg_response_time": 1.0082033157348633
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "TOP_K_10",
+      "description": "Retrieve top 10 documents instead of baseline",
+      "config_overrides": {
+        "TOP_K_RESULTS": 10
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.044701576232910156,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03308582305908203,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or vulnerabilities that aim to compromise the security of computer systems, networks, and data. \n\n**KEY POINTS:**\n- These threats can come in many forms, including malware, phishing, denial-of-service attacks, and man-in-the-middle attacks.\n- They are designed to exploit weaknesses in digital systems for unauthorized access, data theft, or disruption of services.\n\n**ADDITIONAL CONTEXT:**\n1. **Malware:** This includes viruses, worms, and ransomware, which can infect systems, steal data, or encrypt files until a ransom is paid.\n2. **Phishing:** A deceptive tactic where attackers pose as trustworthy entities to trick individuals into providing sensitive information.\n3. **Denial-of-Service (DoS):** Overloads a system with traffic, making it unavailable to legitimate users.\n4. **Man-in-the-Middle (MitM):** Attackers intercept communication between two parties, allowing them to access and manipulate sensitive data.",
+          "num_sources": 1,
+          "groundedness": 0.375,
+          "hallucination_risk": 0.625,
+          "answer_relevance": 0.8396322131156921,
+          "context_precision": 0.5,
+          "response_time": 46.43189787864685,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03681683540344238,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.03449821472167969,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.075,
+        "avg_hallucination_risk": 0.925,
+        "avg_answer_relevance": 0.22774996608495712,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 46.581000328063965,
+        "avg_response_time": 9.316200065612794
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "CHUNK_250",
+      "description": "Chunk size of 250 tokens",
+      "config_overrides": {
+        "CHUNK_SIZE": 250,
+        "CHUNK_OVERLAP": 25
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.0369420051574707,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.036710500717163086,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts aimed at compromising the security and integrity of computer systems, networks, and data. \n\n**KEY POINTS:**\n1. Cybersecurity threats can take many forms, including malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n2. These threats are designed to exploit vulnerabilities in systems and networks to gain unauthorized access, steal sensitive information, or disrupt services.\n\n**ADDITIONAL CONTEXT:**\n- Malware is a broad term for malicious software, including viruses, worms, and ransomware, which can infect and damage systems.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overwhelm a system's resources, making it unavailable to legitimate users.\n- MitM attacks involve an attacker secretly intercepting and potentially altering communication between two parties.\n- Cybersecurity threats are constantly evolving, and new attack methods emerge regularly, requiring organizations and individuals to stay vigilant and update their security measures.",
+          "num_sources": 1,
+          "groundedness": 0.4444444444444444,
+          "hallucination_risk": 0.5555555555555556,
+          "answer_relevance": 0.8320797681808472,
+          "context_precision": 0.5,
+          "response_time": 6.661125183105469,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03607344627380371,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.030950307846069336,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.08888888888888888,
+        "avg_hallucination_risk": 0.9111111111111111,
+        "avg_answer_relevance": 0.22623947709798814,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 6.801801443099976,
+        "avg_response_time": 1.360360288619995
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "CHUNK_500",
+      "description": "Chunk size of 500 tokens",
+      "config_overrides": {
+        "CHUNK_SIZE": 500,
+        "CHUNK_OVERLAP": 50
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.043624162673950195,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.031774044036865234,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts aimed at compromising the security and integrity of computer systems, networks, and data. \n\n**KEY POINTS:**\n1. Cybersecurity threats encompass a range of malicious activities, including malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n2. These threats aim to exploit vulnerabilities in systems to gain unauthorized access, steal sensitive information, or disrupt services.\n\n**ADDITIONAL CONTEXT:**\n- Malware is a broad term for malicious software, including viruses, worms, and ransomware, which can infect systems and cause damage or allow attackers to gain control.\n- Phishing involves tricking individuals into providing sensitive information (such as login credentials) through deceptive emails or websites that appear legitimate.\n- DoS attacks overwhelm a system's resources, making it unavailable to legitimate users.\n- MitM attacks involve an attacker secretly intercepting and potentially altering communication between two parties who believe they are directly communicating.",
+          "num_sources": 1,
+          "groundedness": 0.375,
+          "hallucination_risk": 0.625,
+          "answer_relevance": 0.8270344138145447,
+          "context_precision": 0.5,
+          "response_time": 4.937182426452637,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03096318244934082,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.033987998962402344,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.075,
+        "avg_hallucination_risk": 0.925,
+        "avg_answer_relevance": 0.22523040622472762,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 5.077531814575195,
+        "avg_response_time": 1.0155063629150392
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "CHUNK_750",
+      "description": "Chunk size of 750 tokens",
+      "config_overrides": {
+        "CHUNK_SIZE": 750,
+        "CHUNK_OVERLAP": 75
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.0390019416809082,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03599953651428223,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to compromise the confidentiality, integrity, and availability of data and systems.\n2. Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware encompasses viruses, worms, and ransomware, which can infect systems, disrupt operations, and demand ransom.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overload systems, rendering them inaccessible to legitimate users.\n- MitM attacks intercept communication between two parties, allowing attackers to eavesdrop or manipulate data.\n- These threats can have severe consequences, leading to data breaches, financial loss, and disruption of critical services.",
+          "num_sources": 1,
+          "groundedness": 0.3333333333333333,
+          "hallucination_risk": 0.6666666666666667,
+          "answer_relevance": 0.8188289403915405,
+          "context_precision": 0.5,
+          "response_time": 18.271923303604126,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.02932262420654297,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.024755001068115234,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.06666666666666667,
+        "avg_hallucination_risk": 0.9333333333333333,
+        "avg_answer_relevance": 0.2235893115401268,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 18.401002407073975,
+        "avg_response_time": 3.680200481414795
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "CHUNK_1000",
+      "description": "Chunk size of 1000 tokens",
+      "config_overrides": {
+        "CHUNK_SIZE": 1000,
+        "CHUNK_OVERLAP": 100
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.0427098274230957,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03505992889404297,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to compromise the security of computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to exploit vulnerabilities in digital systems.\n2. These threats can lead to unauthorized access, data breaches, and disruption of services.\n\n**ADDITIONAL CONTEXT:**\n- Common types of cyber threats include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n- Malware is malicious software designed to infiltrate and damage systems.\n- Phishing tricks users into providing sensitive information through deceptive means.\n- DoS attacks overwhelm systems, making them inaccessible to legitimate users.\n- MitM attacks involve intercepting and potentially altering communication between two parties.",
+          "num_sources": 1,
+          "groundedness": 0.4444444444444444,
+          "hallucination_risk": 0.5555555555555556,
+          "answer_relevance": 0.8385062217712402,
+          "context_precision": 0.5,
+          "response_time": 3.976076126098633,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03236031532287598,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.031055688858032227,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.08888888888888888,
+        "avg_hallucination_risk": 0.9111111111111111,
+        "avg_answer_relevance": 0.22752476781606673,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 4.11726188659668,
+        "avg_response_time": 0.823452377319336
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "NO_REFLECTION",
+      "description": "Disable self-reflection feature",
+      "config_overrides": {
+        "ENABLE_REFLECTION": false
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.03905510902404785,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03655409812927246,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Common cybersecurity threats include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n2. These threats aim to compromise data, disrupt services, or gain unauthorized access.\n\n**ADDITIONAL CONTEXT:**\n- Malware encompasses viruses, worms, and ransomware, which can infect systems, steal data, or encrypt files until a ransom is paid.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overload systems or networks with traffic, rendering them inaccessible to legitimate users.\n- MitM attacks involve an attacker secretly intercepting and potentially altering communication between two parties.",
+          "num_sources": 1,
+          "groundedness": 0.375,
+          "hallucination_risk": 0.625,
+          "answer_relevance": 0.8441776037216187,
+          "context_precision": 0.5,
+          "response_time": 4.996448040008545,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03167009353637695,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.0309140682220459,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.075,
+        "avg_hallucination_risk": 0.925,
+        "avg_answer_relevance": 0.22865904420614241,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 5.134641408920288,
+        "avg_response_time": 1.0269282817840577
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "WITH_REFLECTION",
+      "description": "Enable self-reflection feature",
+      "config_overrides": {
+        "ENABLE_REFLECTION": true
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.04460477828979492,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.0340723991394043,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to compromise the confidentiality, integrity, and availability of data and systems.\n2. Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware is malicious software designed to damage, disrupt, or steal data. It includes viruses, worms, and ransomware.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overwhelm systems with traffic, rendering them inaccessible to legitimate users.\n- MitM attacks involve eavesdropping or tampering with communication between two parties.\n- These threats can lead to data breaches, financial loss, identity theft, and disruption of critical services.",
+          "num_sources": 1,
+          "groundedness": 0.3,
+          "hallucination_risk": 0.7,
+          "answer_relevance": 0.8109408617019653,
+          "context_precision": 0.5,
+          "response_time": 8.197107553482056,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.026427745819091797,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.033147573471069336,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.06,
+        "avg_hallucination_risk": 0.9400000000000001,
+        "avg_answer_relevance": 0.22201169580221175,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 8.335360050201416,
+        "avg_response_time": 1.6670720100402832
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "WITH_DOC_PRIOR",
+      "description": "Enable document prior weighting P(D)",
+      "config_overrides": {
+        "ENABLE_DOCUMENT_PRIOR": true
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.04086470603942871,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03226113319396973,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Common cybersecurity threats include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n2. These threats aim to compromise data, disrupt services, or gain unauthorized access.\n\n**ADDITIONAL CONTEXT:**\n- Malware is malicious software designed to damage, disrupt, or steal data. It includes viruses, worms, and ransomware, which can spread across systems, encrypt files, or demand ransom.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails, websites, or messages.\n- DoS attacks overwhelm a system's resources, making it unavailable to legitimate users.\n- MitM attacks involve an attacker secretly intercepting and potentially altering communication between two parties.",
+          "num_sources": 1,
+          "groundedness": 0.3333333333333333,
+          "hallucination_risk": 0.6666666666666667,
+          "answer_relevance": 0.8303400278091431,
+          "context_precision": 0.5,
+          "response_time": 4.427556991577148,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.030333995819091797,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.02930593490600586,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.06666666666666667,
+        "avg_hallucination_risk": 0.9333333333333333,
+        "avg_answer_relevance": 0.22589152902364731,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 4.5603227615356445,
+        "avg_response_time": 0.9120645523071289
+      },
+      "num_tests": 5
+    },
+    {
+      "config_name": "MINIMAL",
+      "description": "Minimal configuration - no hybrid, no reflection, top-1, small chunks",
+      "config_overrides": {
+        "USE_HYBRID_RETRIEVAL": false,
+        "ENABLE_REFLECTION": false,
+        "TOP_K_RESULTS": 1,
+        "CHUNK_SIZE": 250
+      },
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.05931893736124039,
+          "context_precision": 0.5,
+          "response_time": 0.03643226623535156,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.07347425818443298,
+          "context_precision": 0.5,
+          "response_time": 0.03164815902709961,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or attempts to exploit vulnerabilities in computer systems, networks, and sensitive data. \n\n**KEY POINTS:**\n1. Cybersecurity threats aim to compromise the confidentiality, integrity, and availability of data and systems.\n2. Common types include malware, phishing, Denial-of-Service (DoS) attacks, and Man-in-the-Middle (MitM) attacks.\n\n**ADDITIONAL CONTEXT:**\n- Malware encompasses viruses, worms, and ransomware, which can infect systems, disrupt operations, and demand ransom.\n- Phishing involves tricking individuals into providing sensitive information through deceptive emails or websites.\n- DoS attacks overload systems, rendering them inaccessible to legitimate users.\n- MitM attacks intercept communication between two parties, allowing attackers to eavesdrop or modify transmitted data.",
+          "num_sources": 1,
+          "groundedness": 0.375,
+          "hallucination_risk": 0.625,
+          "answer_relevance": 0.8364354968070984,
+          "context_precision": 0.5,
+          "response_time": 4.120896100997925,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.06356504559516907,
+          "context_precision": 0.5,
+          "response_time": 0.03117656707763672,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "that information is outside my knowledge base.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.10275937616825104,
+          "context_precision": 0.5,
+          "response_time": 0.029850482940673828,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.075,
+        "avg_hallucination_risk": 0.925,
+        "avg_answer_relevance": 0.22711062282323838,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.2,
+        "num_successful": 5,
+        "num_failed": 0,
+        "total_response_time": 4.2500035762786865,
+        "avg_response_time": 0.8500007152557373
+      },
+      "num_tests": 5
+    }
+  ],
+  "comparative_analysis": {
+    "baseline": "BASELINE",
+    "comparisons": [
+      {
+        "config_name": "ALPHA_50",
+        "description": "Hybrid retrieval with alpha=0.5 (BM25=50%, Semantic=50%)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.10666666666666667,
+            "percent_change": 160.0,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.17333333333333334
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.14471898525953292,
+            "percent_change": 65.0983239112875,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.36702729761600494
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -1.4500333786010742,
+            "percent_change": -45.87342295515474,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.7109109878540039
+          }
+        },
+        "overall_impact_score": 90.039329564515
+      },
+      {
+        "config_name": "ALPHA_70",
+        "description": "Hybrid retrieval with alpha=0.7 (BM25=70%, Semantic=30%)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.04999999999999999,
+            "percent_change": 74.99999999999999,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.11666666666666665
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.30050467401742936,
+            "percent_change": 135.17473585763597,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.5228129863739014
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": 31.888485813140868,
+            "percent_change": 1008.8278095480379,
+            "baseline_value": 3.160944366455078,
+            "current_value": 35.049430179595944
+          }
+        },
+        "overall_impact_score": 84.06989434305439
+      },
+      {
+        "config_name": "BM25_ONLY",
+        "description": "Use only BM25 sparse retrieval (alpha=1.0)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.02333333333333333,
+            "percent_change": 35.0,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.09
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.25479975789785386,
+            "percent_change": 114.61548837151969,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.4771080702543259
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": 65.877117729187,
+            "percent_change": 2084.096083066042,
+            "baseline_value": 3.160944366455078,
+            "current_value": 69.03806209564209
+          }
+        },
+        "overall_impact_score": 59.84619534860788
+      },
+      {
+        "config_name": "ALPHA_90",
+        "description": "Hybrid retrieval with alpha=0.9 (BM25=90%, Semantic=10%)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": -0.025,
+            "percent_change": -37.5,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.041666666666666664
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.29726640135049814,
+            "percent_change": 133.7180774751376,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.5195747137069702
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": 0.3075548171997071,
+            "percent_change": 9.729839615767181,
+            "baseline_value": 3.160944366455078,
+            "current_value": 3.468499183654785
+          }
+        },
+        "overall_impact_score": 38.48723099005504
+      },
+      {
+        "config_name": "TOP_K_3",
+        "description": "Retrieve top 3 documents instead of baseline",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.047619047619047616,
+            "percent_change": 71.42857142857143,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.11428571428571428
+          },
+          "avg_answer_relevance": {
+            "absolute_change": -0.0005383253097534235,
+            "percent_change": -0.24215257812322255,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.2217699870467186
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": 13.146424627304077,
+            "percent_change": 415.901803486895,
+            "baseline_value": 3.160944366455078,
+            "current_value": 16.307368993759155
+          }
+        },
+        "overall_impact_score": 28.474567540179283
+      },
+      {
+        "config_name": "CHUNK_1000",
+        "description": "Chunk size of 1000 tokens",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.022222222222222213,
+            "percent_change": 33.33333333333332,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.08888888888888888
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.005216455459594704,
+            "percent_change": 2.3464959111515826,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22752476781606673
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.337491989135742,
+            "percent_change": -73.9491657601422,
+            "baseline_value": 3.160944366455078,
+            "current_value": 0.823452377319336
+          }
+        },
+        "overall_impact_score": 14.271931697793962
+      },
+      {
+        "config_name": "CHUNK_250",
+        "description": "Chunk size of 250 tokens",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.022222222222222213,
+            "percent_change": 33.33333333333332,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.08888888888888888
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.003931164741516113,
+            "percent_change": 1.7683390692168448,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22623947709798814
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -1.800584077835083,
+            "percent_change": -56.963485246480126,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.360360288619995
+          }
+        },
+        "overall_impact_score": 14.040668961020067
+      },
+      {
+        "config_name": "NO_HYBRID_RETRIEVAL",
+        "description": "Disable hybrid retrieval - use semantic search only",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.022222222222222213,
+            "percent_change": 33.33333333333332,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.08888888888888888
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.003192293643951405,
+            "percent_change": 1.4359758346923857,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22550060600042343
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.223753833770752,
+            "percent_change": -70.35093237862448,
+            "baseline_value": 3.160944366455078,
+            "current_value": 0.9371905326843262
+          }
+        },
+        "overall_impact_score": 13.907723667210282
+      },
+      {
+        "config_name": "TOP_K_1",
+        "description": "Retrieve top 1 documents instead of baseline",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.022222222222222213,
+            "percent_change": 33.33333333333332,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.08888888888888888
+          },
+          "avg_answer_relevance": {
+            "absolute_change": -0.0021608948707580733,
+            "percent_change": -0.9720261234735442,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22014741748571395
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.1455224514007565,
+            "percent_change": -67.87599535663159,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.0154219150543213
+          }
+        },
+        "overall_impact_score": 12.944522883943911
+      },
+      {
+        "config_name": "NO_REFLECTION",
+        "description": "Disable self-reflection feature",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.008333333333333331,
+            "percent_change": 12.499999999999996,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.075
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.006350731849670388,
+            "percent_change": 2.8567226219984843,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22865904420614241
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.1340160846710203,
+            "percent_change": -67.51197861366562,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.0269282817840577
+          }
+        },
+        "overall_impact_score": 6.142689048799393
+      },
+      {
+        "config_name": "TOP_K_10",
+        "description": "Retrieve top 10 documents instead of baseline",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.008333333333333331,
+            "percent_change": 12.499999999999996,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.075
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.005441653728485096,
+            "percent_change": 2.44779588797354,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22774996608495712
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": 6.155255699157715,
+            "percent_change": 194.7283781543009,
+            "baseline_value": 3.160944366455078,
+            "current_value": 9.316200065612794
+          }
+        },
+        "overall_impact_score": 5.979118355189415
+      },
+      {
+        "config_name": "MINIMAL",
+        "description": "Minimal configuration - no hybrid, no reflection, top-1, small chunks",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.008333333333333331,
+            "percent_change": 12.499999999999996,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.075
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.004802310466766352,
+            "percent_change": 2.160202835360395,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22711062282323838
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.3109436511993406,
+            "percent_change": -73.10927948380844,
+            "baseline_value": 3.160944366455078,
+            "current_value": 0.8500007152557373
+          }
+        },
+        "overall_impact_score": 5.864081134144158
+      },
+      {
+        "config_name": "ALPHA_30",
+        "description": "Hybrid retrieval with alpha=0.3 (BM25=30%, Semantic=70%)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.008333333333333331,
+            "percent_change": 12.499999999999996,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.075
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.004768383502960188,
+            "percent_change": 2.144941613930329,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22707669585943221
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.2406297683715817,
+            "percent_change": -70.8848213891342,
+            "baseline_value": 3.160944366455078,
+            "current_value": 0.9203145980834961
+          }
+        },
+        "overall_impact_score": 5.857976645572131
+      },
+      {
+        "config_name": "CHUNK_500",
+        "description": "Chunk size of 500 tokens",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.008333333333333331,
+            "percent_change": 12.499999999999996,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.075
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.002922093868255593,
+            "percent_change": 1.3144330219960498,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22523040622472762
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.145438003540039,
+            "percent_change": -67.87332375438469,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.0155063629150392
+          }
+        },
+        "overall_impact_score": 5.5257732087984195
+      },
+      {
+        "config_name": "WITH_DOC_PRIOR",
+        "description": "Enable document prior weighting P(D)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.06666666666666667
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.0035832166671752874,
+            "percent_change": 1.6118230709383414,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22589152902364731
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.248879814147949,
+            "percent_change": -71.14582078741275,
+            "baseline_value": 3.160944366455078,
+            "current_value": 0.9120645523071289
+          }
+        },
+        "overall_impact_score": 0.6447292283753366
+      },
+      {
+        "config_name": "CHUNK_750",
+        "description": "Chunk size of 750 tokens",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.06666666666666667
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.001280999183654763,
+            "percent_change": 0.576226399308307,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.2235893115401268
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": 0.5192561149597168,
+            "percent_change": 16.42724625179183,
+            "baseline_value": 3.160944366455078,
+            "current_value": 3.680200481414795
+          }
+        },
+        "overall_impact_score": 0.2304905597233228
+      },
+      {
+        "config_name": "ALPHA_10",
+        "description": "Hybrid retrieval with alpha=0.1 (BM25=10%, Semantic=90%)",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.06666666666666667
+          },
+          "avg_answer_relevance": {
+            "absolute_change": -0.00021686553955080345,
+            "percent_change": -0.0975517007223099,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22209144681692122
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -1.88425498008728,
+            "percent_change": -59.61050754589604,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.276689386367798
+          }
+        },
+        "overall_impact_score": -0.03902068028892396
+      },
+      {
+        "config_name": "WITH_REFLECTION",
+        "description": "Enable self-reflection feature",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": -0.006666666666666668,
+            "percent_change": -10.000000000000002,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.06
+          },
+          "avg_answer_relevance": {
+            "absolute_change": -0.0002966165542602761,
+            "percent_change": -0.13342575953014776,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22201169580221175
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -1.4938723564147949,
+            "percent_change": -47.26031790588382,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.6670720100402832
+          }
+        },
+        "overall_impact_score": -4.05337030381206
+      },
+      {
+        "config_name": "TOP_K_5",
+        "description": "Retrieve top 5 documents instead of baseline",
+        "performance_delta": {
+          "avg_groundedness": {
+            "absolute_change": -0.026666666666666665,
+            "percent_change": -40.0,
+            "baseline_value": 0.06666666666666667,
+            "current_value": 0.04
+          },
+          "avg_answer_relevance": {
+            "absolute_change": 0.005772483348846419,
+            "percent_change": 2.596611565108832,
+            "baseline_value": 0.22230831235647203,
+            "current_value": 0.22808079570531845
+          },
+          "avg_context_precision": {
+            "absolute_change": 0.0,
+            "percent_change": 0.0,
+            "baseline_value": 0.5,
+            "current_value": 0.5
+          },
+          "avg_response_time": {
+            "absolute_change": -2.1527410507202145,
+            "percent_change": -68.1043637960152,
+            "baseline_value": 3.160944366455078,
+            "current_value": 1.0082033157348633
+          }
+        },
+        "overall_impact_score": -14.961355373956467
+      }
+    ]
+  }
+}

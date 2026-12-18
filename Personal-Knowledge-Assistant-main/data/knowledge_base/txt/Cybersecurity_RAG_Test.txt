@@ -1,0 +1,47 @@
+Cybersecurity Basics
+
+1.  Introduction Cybersecurity refers to the practice of protecting
+    systems, networks, and data from digital attacks. These attacks are
+    usually aimed at accessing, changing, or destroying sensitive
+    information.
+
+2.  Types of Cyber Threats Common types of cyber threats include:
+
+-   Malware: Malicious software such as viruses, worms, and ransomware.
+-   Phishing: Fraudulent attempts to obtain sensitive information
+    through fake emails or websites.
+-   Denial-of-Service (DoS): Attacks that overload systems to make them
+    unavailable.
+-   Man-in-the-Middle (MitM): Intercepting communication between two
+    parties.
+
+3.  Security Measures Organizations use several methods to protect
+    systems:
+
+-   Firewalls to block unauthorized access.
+-   Antivirus software to detect and remove malware.
+-   Encryption to protect data during transmission.
+-   Multi-factor authentication (MFA) for secure login.
+
+4.  Importance of Cybersecurity Cybersecurity helps:
+
+-   Protect personal and financial data.
+-   Prevent identity theft.
+-   Ensure business continuity.
+-   Maintain customer trust.
+
+5.  Conclusion As digital systems become more common, cybersecurity is
+    essential for individuals and organizations to stay safe from online
+    threats.
+
+------------------------------------------------------------------------
+
+Questions Answerable from This Document 1. What is cybersecurity? 2.
+What is phishing? 3. Name two types of cyber threats. 4. What is the
+purpose of encryption? 5. Why is cybersecurity important?
+
+Questions Not Answerable from This Document 1. What is the latest
+version of the AES encryption standard? 2. Who invented the RSA
+algorithm? 3. What is the global cost of cybercrime per year? 4. How
+does blockchain improve cybersecurity? 5. What is the difference between
+TCP and UDP protocols?

@@ -1,0 +1,30 @@
+# Backend and development files
+backend/
+data/
+evaluation/
+logs/
+scripts/
+*.py
+requirements.txt
+docker-compose.yml
+Dockerfile
+Dockerfile.frontend
+.env
+.env.example
+
+# Git and version control
+.git
+.gitignore
+
+# Documentation
+Docs/
+*.md
+
+# Node modules (will be reinstalled)
+node_modules/
+.next/
+.eslintrc.json
+
+# Environment and config
+.dockerignore
+pyproject.toml

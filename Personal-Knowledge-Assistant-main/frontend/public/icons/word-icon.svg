@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Background document with blue shades -->
+  <rect x="26" y="16" width="62" height="64" rx="8" fill="#50A0DC"/>
+  <rect x="26" y="16" width="62" height="16" rx="8" fill="#68B4E8"/>
+  <rect x="26" y="32" width="62" height="16" fill="#5AAAE7"/>
+  <rect x="26" y="48" width="62" height="16" fill="#4C9CD6"/>
+  <rect x="26" y="64" width="62" height="16" rx="8" fill="#2F78B3"/>
+  
+  <!-- Foreground blue square with W -->
+  <rect x="8" y="20" width="54" height="54" rx="6" fill="#2B579A"/>
+  <text x="35" y="60" font-family="Arial, sans-serif" font-size="42" font-weight="bold" fill="white" text-anchor="middle">W</text>
+</svg>

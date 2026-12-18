@@ -1,0 +1,114 @@
+
+========================================
+RAG SYSTEM EVALUATION FORM
+========================================
+
+Question: Describe best practices for password management
+
+Generated Answer:
+Effective password management is crucial for maintaining the security of your online accounts and personal information. Here are some best practices to ensure secure and robust password management:
+
+### 1. Use Strong and Unique Passwords:
+- Create long and complex passwords that are difficult to guess. A strong password typically includes a combination of uppercase and lowercase letters, numbers, and special characters. Aim for a minimum of 12 characters, but longer passwords are generally more secure.
+- Avoid using common phrases, personal information (like birthdates or names), or easily guessable patterns. Password cracking tools can quickly guess simple or common passwords.
+- Ensure that each account has a unique password. Using the same password for multiple accounts means that if one account is compromised, all others are at risk.
+
+### 2. Enable Two-Factor Authentication (2FA):
+- Two-factor authentication adds an extra layer of security to your accounts. It requires not only a password but also a second factor, such as a code from an authenticator app, a physical security key, or a biometric factor like your fingerprint or face recognition.
+- Enable 2FA wherever possible, especially for sensitive accounts like email, banking, and social media. This significantly reduces the risk of unauthorized access, even if your password is compromised.
+
+### 3. Use a Password Manager:
+- Password managers are applications that securely store and manage your passwords. They can generate strong, unique passwords for each of your accounts and automatically fill them in when you need to log in.
+- Using a password manager allows you to have a different, complex password for each account without the burden of memorizing them all. It also ensures that you don't reuse passwords across multiple sites.
+- Choose a reputable password manager that offers encryption, two-factor authentication for accessing your password vault, and the ability to sync your passwords across devices securely.
+
+### 4. Regularly Update Passwords:
+- Periodically change your passwords, especially for critical accounts. This reduces the window of opportunity for attackers who may have obtained your old password.
+- Set reminders to update your passwords every few months or at least once a year.
+
+### 5. Avoid Writing Down Passwords:
+- Do not write down your passwords on paper or in unsecured digital documents. If someone gains access to these notes, they can compromise your accounts.
+- If you must record your passwords, use a secure method, such as storing them in an encrypted file or a password manager, and ensure that the storage location is itself protected by a strong password.
+
+### 6. Be Wary of Phishing Attempts:
+- Phishing is a common method used by attackers to steal passwords and other sensitive information. Be cautious of suspicious emails, messages, or websites that ask for your login credentials.
+- Always verify the authenticity of the source before entering your password. Legitimate organizations will not ask for your password via email or unsecured channels.
+
+### 7. Enable Password Recovery Options:
+- Set up password recovery options for your accounts, such as security questions, backup email addresses, or phone numbers. These options can help you regain access to your account if you forget your password.
+- Ensure that the recovery information is kept up to date and secure.
+
+### 8. Educate Yourself and Others:
+- Stay informed about password security best practices and emerging threats. Keep yourself updated with the latest recommendations from cybersecurity experts and organizations.
+- Educate family members and colleagues about the importance of strong password hygiene and the potential consequences of weak passwords.
+
+### 9. Monitor for Password Leaks:
+- Regularly check if your email addresses or usernames have been involved in any data breaches. Websites like "haveibeenpwned.com" allow you to search for your email address and see if it has been compromised in known data breaches.
+- If you find that your password has been exposed in a breach, change it immediately and ensure that you are not using the same password on any other accounts.
+
+### 10. Use Biometrics and Hardware Security Keys:
+- Consider using biometric authentication, such as fingerprint or facial recognition, where available. These methods provide a convenient and secure way to access your devices and accounts.
+- Hardware security keys, such as USB security tokens, offer strong two-factor authentication and are highly resistant to remote hacking attempts.
+
+### 11. Regularly Audit Your Passwords:
+- Periodically review your password list and look for any weak or duplicate passwords. Identify accounts that may be using outdated or insecure passwords and update them.
+- Consider using password management tools that can analyze the strength of your passwords and suggest improvements.
+
+### 12. Secure Your Password Manager:
+- If you use a password manager, ensure that it is protected by a strong master password or passphrase. This is the key to accessing all your other passwords, so it should be highly secure and unique.
+- Enable two-factor authentication for your password manager account to add an extra layer of security.
+
+### 13. Be Cautious with Password Sharing:
+- Avoid sharing your passwords with others, even people you trust. If you need to grant someone temporary access to an account, consider using a password manager's sharing feature or a temporary password that you can change later.
+
+### 14. Keep Software Updated:
+- Regularly update your operating system, web browsers, and applications. Updates often include security patches that fix known vulnerabilities, making it harder for attackers to exploit your system or steal your passwords.
+
+### 15. Use Virtual Private Networks (VPNs):
+- When accessing sensitive accounts or personal information over public Wi-Fi networks, use a VPN to encrypt your internet traffic. This prevents attackers from intercepting your passwords or other sensitive data.
+
+By following these best practices, you can significantly improve the security of your passwords and protect your online accounts from unauthorized access. Remember that password security is an ongoing process, and it's essential to stay vigilant and adapt to new threats and technologies.
+
+Source Documents:
+
+
+========================================
+PLEASE RATE (1-5 scale):
+========================================
+
+1️⃣ CORRECTNESS: Is the answer factually correct?
+   1 = Completely wrong
+   5 = Completely correct
+   
+   Your Rating: ___
+
+2️⃣ TRUSTWORTHINESS: Do you trust this answer?
+   1 = Don't trust at all
+   5 = Fully trust
+   
+   Your Rating: ___
+
+3️⃣ HELPFULNESS: Does it answer the question?
+   1 = Not helpful
+   5 = Very helpful
+   
+   Your Rating: ___
+
+4️⃣ HALLUCINATION: Did it make up information?
+   1 = Severe hallucinations
+   5 = No hallucinations
+   
+   Your Rating: ___
+
+5️⃣ COMPLETENESS: Is the answer complete?
+   1 = Very incomplete
+   5 = Fully complete
+   
+   Your Rating: ___
+
+========================================
+COMMENTS (optional):
+________________________________________
+________________________________________
+________________________________________
+

@@ -1,0 +1,125 @@
+{
+  "study_metadata": {
+    "timestamp": "2026-03-13T10:00:14.764222",
+    "description": "Comprehensive ablation study with 40+ configurations",
+    "baseline_config": {
+      "llm_provider": "cohere",
+      "use_hybrid_retrieval": true,
+      "alpha_weight": 0.3,
+      "top_k_results": 2,
+      "similarity_threshold": 0.05,
+      "enable_reflection": false,
+      "enable_document_prior": false,
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "redis_enabled": true,
+      "cache_ttl": 3600
+    },
+    "version": "2.0"
+  },
+  "ablation_results": [
+    {
+      "config_name": "BASELINE",
+      "category": "baseline",
+      "description": "Current optimal configuration",
+      "config_overrides": {},
+      "expected_performance": "reference",
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "The Internet of Things (IoT) is a concept that involves connecting various physical devices to the internet, enabling them to communicate and exchange data with each other. These devices can range from sensors and smart home appliances to wearable technology and industrial machinery. IoT systems consist of several key components: sensors for data collection, connectivity modules for data transfer, data processing capabilities for analysis, and user interfaces for interaction.\n\nIoT has numerous applications across different sectors. For instance, in smart homes, IoT devices like smart lights and thermostats can be controlled remotely, enhancing convenience and energy efficiency. Health monitoring devices can track vital signs and provide real-time health data. IoT is also used in industrial automation to optimize processes and in smart agriculture for precise monitoring of crops and livestock.\n\nThe benefits of IoT include automation, improved efficiency, real-time monitoring, and cost savings. However, there are also challenges associated with IoT, such as security risks, data privacy concerns, and ensuring compatibility between different devices and systems.",
+          "num_sources": 2,
+          "groundedness": 0.4444444444444444,
+          "hallucination_risk": 0.5555555555555556,
+          "answer_relevance": 0.7136827707290649,
+          "context_precision": 0.5,
+          "response_time": 0.004581928253173828,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "The capital of France is Paris. It is a vibrant city known for its rich history, stunning architecture, and cultural significance. Paris is located in the north-central part of the country and is considered one of the most visited cities in the world, attracting millions of tourists each year.\n\nWould you like to know more about Paris or France in general? I can provide additional information about its landmarks, culture, or any other specific aspects that interest you.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.5914353728294373,
+          "context_precision": 0.5,
+          "response_time": 0.0020008087158203125,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or risks that aim to compromise the security and integrity of computer systems, networks, and sensitive data. These threats are diverse and constantly evolving, posing challenges to individuals, organizations, and governments. Here are some common types of cybersecurity threats:\n\n1. **Malware**: This is a broad term for malicious software designed to infiltrate and damage computer systems. Malware includes viruses, worms, ransomware, spyware, and trojans. Viruses and worms can replicate and spread across networks, causing disruption and data loss. Ransomware encrypts data and demands payment for its release. Spyware secretly collects user information, while trojans disguise themselves as harmless programs to gain unauthorized access.\n\n2. **Phishing**: Phishing is a social engineering technique where attackers attempt to trick individuals into providing sensitive information, such as login credentials or credit card details. This is often done through deceptive emails, text messages, or fake websites that mimic legitimate entities. Phishing attacks can lead to identity theft, financial loss, and unauthorized access to systems.\n\n3. **Denial-of-Service (DoS) Attacks**: DoS attacks aim to overload a target system or network with a flood of traffic or requests, rendering it unavailable to legitimate users. This type of attack can disrupt services, websites, or entire networks, causing significant downtime and financial losses. Distributed Denial-of-Service (DDoS) attacks are more sophisticated, utilizing multiple compromised systems to launch the attack, making it harder to mitigate.\n\n4. **Man-in-the-Middle (MitM) Attacks**: In a MitM attack, the attacker intercepts and relays communication between two parties who believe they are directly communicating with each other. By doing so, the attacker can eavesdrop on sensitive information, modify data, or inject malicious content into the communication. MitM attacks can occur in various contexts, including email, web browsing, and secure network connections.\n\n5. **Password Attacks**: These threats involve attempts to crack or steal passwords to gain unauthorized access to accounts or systems. Brute-force attacks try every possible combination to guess a password, while dictionary attacks use a predefined list of common passwords or words. Keylogging involves the use of software to record keystrokes, capturing passwords as they are typed.\n\n6. **Social Engineering**: Social engineering is a broad category of attacks that manipulate human psychology to gain access to sensitive information or systems. Phishing is a form of social engineering, but it also includes other tactics like pretexting (creating a false scenario to extract information) and baiting (luring victims with promises or incentives).\n\n7. **Advanced Persistent Threats (APTs)**: APTs are long-term, targeted attacks carried out by skilled and well-funded adversaries, often with specific goals such as espionage or data exfiltration. APTs are designed to remain undetected for extended periods, allowing attackers to establish a persistent presence within a network and gather sensitive information over time.\n\n8. **Zero-Day Exploits**: These are attacks that take advantage of previously unknown vulnerabilities in software or hardware for which no patch or fix has been released. Zero-day exploits can be particularly damaging as they can spread rapidly before developers have a chance to address the vulnerability.\n\nIt's important to note that this is not an exhaustive list, as cyber threats are constantly evolving and new attack methods are regularly emerging. Cybersecurity professionals and organizations must stay vigilant and adapt their defenses to address these evolving threats. Implementing robust security measures, such as firewalls, antivirus software, encryption, and multi-factor authentication, is crucial in mitigating these risks and protecting digital assets.",
+          "num_sources": 2,
+          "groundedness": 0.27586206896551724,
+          "hallucination_risk": 0.7241379310344828,
+          "answer_relevance": 0.8625160455703735,
+          "context_precision": 0.5,
+          "response_time": 0.0034978389739990234,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "API (Application Programming Interface) security refers to the measures and practices implemented to protect APIs from potential threats and vulnerabilities. It is a critical aspect of modern web and application development, as APIs have become ubiquitous in connecting different software systems and exchanging data. \n\nHere are some key aspects of API security:\n- **Authentication**: Ensuring that API requests are made by legitimate users or applications. This often involves implementing authentication protocols such as OAuth, API keys, JSON Web Tokens (JWT), or digital certificates.\n- **Authorization**: Controlling access to specific resources or functionalities within an API. Authorization policies define what actions an authenticated user or application is allowed to perform.\n- **Encryption**: Securing data transmitted between the API consumer and the provider. Transport Layer Security (TLS) is commonly used to encrypt data in transit, ensuring that sensitive information cannot be intercepted.\n- **Input Validation**: Validating and sanitizing user input to prevent injection attacks, such as SQL injection or Cross-Site Scripting (XSS). Proper input validation helps mitigate the risk of malicious data being used to exploit vulnerabilities.\n- **Rate Limiting**: Implementing mechanisms to limit the number of requests an API consumer can make within a specific time frame. Rate limiting prevents abuse, Distributed Denial of Service (DDoS) attacks, and resource exhaustion.\n- **Error Handling**: Providing minimal details in error messages to prevent information disclosure. Revealing too much information in error responses can aid attackers in identifying vulnerabilities.\n- **Monitoring and Logging**: Continuously monitoring API usage and logging relevant events to detect suspicious activities, identify potential security breaches, and facilitate incident response.\n- **Security Testing**: Regularly testing APIs for vulnerabilities using techniques like penetration testing, security scanning, and code reviews.\n- **Access Control**: Restricting access to sensitive endpoints and ensuring that only authorized individuals or systems can access specific API functionalities.\n\nAPI security is essential to prevent data breaches, protect user privacy, ensure system integrity, and maintain the overall security of applications and services that rely on APIs for data exchange. It requires a combination of secure development practices, proper configuration, and ongoing monitoring to address the dynamic nature of security threats.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.8684121370315552,
+          "context_precision": 0.5,
+          "response_time": 9.101118087768555,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "Smart devices, also known as Internet of Things (IoT) devices, communicate with each other and with central systems using various communication protocols and technologies. Here's an overview of how smart devices typically communicate:\n\n**1. Network Connectivity:**\n   - Smart devices are often connected to a local network, such as Wi-Fi, Ethernet, or Bluetooth. This network connectivity allows them to exchange data with other devices on the same network.\n   - For example, a smart home hub might connect to your home Wi-Fi network, enabling it to communicate with other smart devices like smart lights, thermostats, or security cameras.\n\n**2. Communication Protocols:**\n   - IoT devices use different communication protocols to transmit and receive data. Some common protocols include:\n     - **HTTP/HTTPS**: Hypertext Transfer Protocol (HTTP) and its secure version (HTTPS) are widely used for data exchange between web-connected devices.\n     - **MQTT (Message Queuing Telemetry Transport)**: A lightweight messaging protocol ideal for resource-constrained devices and low-bandwidth connections. MQTT is commonly used for machine-to-machine (M2M) communication.\n     - **CoAP (Constrained Application Protocol)**: Designed for constrained devices with limited processing power and memory, CoAP is used for efficient data transfer over the Internet.\n     - **Bluetooth Low Energy (BLE)**: Enables low-power communication between nearby devices.\n\n**3. Cloud Platforms and Gateways:**\n   - Many smart devices communicate with cloud platforms or local gateways that act as intermediaries. These platforms provide various services, including data storage, processing, and remote control.\n   - For instance, a smart thermostat might send temperature data to a cloud platform, which then processes the information and sends commands back to the thermostat to adjust the temperature.\n\n**4. Device-to-Device Communication:**\n   - Smart devices can communicate directly with each other, forming a mesh network. This allows for more efficient data exchange and can enhance the overall functionality of the IoT ecosystem.\n   - Zigbee and Z-Wave are examples of wireless communication protocols commonly used for device-to-device communication in home automation systems.\n\n**5. APIs (Application Programming Interfaces):**\n   - APIs play a crucial role in smart device communication. They provide a defined set of rules and protocols for data exchange between devices and applications.\n   - Developers can use APIs to build applications that interact with smart devices, allowing users to control and monitor their devices remotely.\n\n**6. Data Exchange and Control:**\n   - Smart devices exchange various types of data, including sensor readings, user commands, device status updates, and control signals.\n   - For example, a smart lock might receive a command from a user's smartphone app (via the cloud) to unlock the door, and it will send a confirmation signal back to the app.\n\n**7. Security Considerations:**\n   - Ensuring secure communication is a critical aspect of smart device connectivity. Encryption, authentication, and access control mechanisms are employed to protect data during transmission and prevent unauthorized access.\n\nThe communication methods and protocols used by smart devices can vary depending on the specific use case, device capabilities, and the overall IoT architecture. As IoT ecosystems continue to grow, interoperability and standardization of communication protocols become essential to enable seamless device communication and integration.",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.765548050403595,
+          "context_precision": 0.5,
+          "response_time": 14.52019453048706,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.14406130268199233,
+        "avg_hallucination_risk": 0.8559386973180076,
+        "avg_answer_relevance": 0.7603188753128052,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 0.8,
+        "num_successful": 5,
+        "num_failed": 0,
+        "response_time_stats": {
+          "mean": 4.726278638839721,
+          "median": 0.004581928253173828,
+          "min": 0.0020008087158203125,
+          "max": 14.52019453048706,
+          "stdev": 6.744959006975331
+        }
+      },
+      "cache_stats": {
+        "enabled": true,
+        "connected": true,
+        "cached_queries": 5,
+        "memory_used_mb": 0.68,
+        "ttl_seconds": 3600
+      },
+      "num_tests": 5
+    }
+  ],
+  "category_analysis": {
+    "baseline": {
+      "num_configs": 1,
+      "best_config": "BASELINE",
+      "best_groundedness": 0.14406130268199233,
+      "avg_groundedness": 0.14406130268199233,
+      "avg_response_time": 4.726278638839721
+    }
+  },
+  "comparative_analysis": {
+    "baseline": "BASELINE",
+    "comparisons": []
+  },
+  "recommendations": {}
+}

@@ -1,0 +1,150 @@
+{
+  "study_metadata": {
+    "timestamp": "2026-03-13T11:04:20.850788",
+    "description": "Comprehensive ablation study with 40+ configurations",
+    "baseline_config": {
+      "llm_provider": "cohere",
+      "use_hybrid_retrieval": true,
+      "alpha_weight": 0.3,
+      "top_k_results": 2,
+      "similarity_threshold": 0.05,
+      "enable_reflection": false,
+      "enable_document_prior": false,
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "redis_enabled": true,
+      "cache_ttl": 3600
+    },
+    "version": "2.0"
+  },
+  "ablation_results": [
+    {
+      "config_name": "BASELINE",
+      "category": "baseline",
+      "description": "Current optimal configuration",
+      "config_overrides": {},
+      "expected_performance": "reference",
+      "test_results": [
+        {
+          "question": "What is IoT?",
+          "answer": "The Internet of Things (IoT) is a network of various physical devices that are connected to the internet and can communicate with each other. These devices can range from sensors and smart home appliances to wearable technology and industrial machinery. IoT enables these devices to collect and exchange data, allowing for automation, monitoring, and control across different environments. It offers numerous benefits, such as increased efficiency, cost savings, and real-time data analysis, but also presents challenges like security risks, data privacy concerns, and ensuring device compatibility.",
+          "num_sources": 2,
+          "groundedness": 0.75,
+          "hallucination_risk": 0.25,
+          "answer_relevance": 0.7795477509498596,
+          "context_precision": 0.5,
+          "response_time": 0.0038764476776123047,
+          "success": true
+        },
+        {
+          "question": "What is the capital of France?",
+          "answer": "The capital of France is Paris. It is a vibrant city known for its rich history, stunning architecture, and cultural significance. Paris is situated along the River Seine and is home to iconic landmarks like the Eiffel Tower, the Louvre Museum, Notre-Dame Cathedral, and the Arc de Triomphe. It is a global center for art, fashion, gastronomy, and tourism, attracting millions of visitors each year. \n\nWould you like to know more about Paris or France in general? I can provide additional information if needed!",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.6192947626113892,
+          "context_precision": 0.5,
+          "response_time": 0.0020258426666259766,
+          "success": true
+        },
+        {
+          "question": "What are cybersecurity threats?",
+          "answer": "Cybersecurity threats refer to various malicious activities or risks that aim to compromise the security and integrity of digital systems, networks, and data. These threats are diverse and constantly evolving, posing challenges to individuals, organizations, and governments. Here are some common types of cybersecurity threats as outlined in the provided context:\n\n1. Malware: This is a broad term for malicious software designed to infiltrate and damage computer systems. Viruses, worms, and ransomware are examples of malware. Viruses attach themselves to clean files and replicate to spread damage, while worms can self-replicate and propagate through networks. Ransomware, on the other hand, encrypts data and demands payment for its release.\n\n2. Phishing: Phishing attacks involve tricking individuals into providing sensitive information, such as login credentials or credit card details. Attackers often use fake emails, text messages, or websites that appear legitimate to deceive victims into sharing confidential information.\n\n3. Denial-of-Service (DoS) Attacks: DoS attacks aim to make a system or network resource unavailable to its intended users. Attackers flood the target with a high volume of traffic or requests, overwhelming its capacity and rendering it unresponsive.\n\n4. Man-in-the-Middle (MitM) Attacks: In a MitM attack, the attacker secretly intercepts and potentially alters the communication between two parties. By positioning themselves between the sender and receiver, they can eavesdrop on private conversations, steal data, or manipulate the exchanged information.\n\nIt's important to note that these are just a few examples of cyber threats. The field of cybersecurity is constantly evolving to address new and emerging threats, such as advanced persistent threats (APTs), zero-day exploits, social engineering attacks, and more. Staying informed about the latest cybersecurity trends and best practices is crucial for mitigating these risks effectively.",
+          "num_sources": 2,
+          "groundedness": 0.3125,
+          "hallucination_risk": 0.6875,
+          "answer_relevance": 0.8310748338699341,
+          "context_precision": 0.5,
+          "response_time": 0.0021855831146240234,
+          "success": true
+        },
+        {
+          "question": "What is API security?",
+          "answer": "API (Application Programming Interface) security refers to the measures and practices implemented to protect APIs from potential threats and ensure the secure exchange of data between applications. APIs act as intermediaries, allowing different software systems to communicate and share information. However, their widespread use and exposure to the internet make them attractive targets for cybercriminals. \n\nAPI security involves various strategies and techniques to safeguard APIs, including:\n- Authentication: Implementing robust authentication mechanisms to verify the identity of users or applications accessing the API. This can include the use of API keys, tokens, or digital signatures.\n- Authorization: Controlling access to specific API resources and functionalities based on user roles and permissions. Ensuring that only authorized users can perform certain actions.\n- Encryption: Securing data transmitted between the API and its users by encrypting it during transit. This helps prevent unauthorized access and data breaches.\n- Input Validation: Validating and sanitizing user input to prevent injection attacks, such as SQL injection or cross-site scripting (XSS). Proper input validation ensures that only expected and safe data is processed by the API.\n- Rate Limiting: Implementing rate limiting techniques to control the number of requests an API receives within a specific time frame. This helps prevent abuse and distributed denial-of-service (DDoS) attacks.\n- Security Protocols: Adopting secure communication protocols like HTTPS to encrypt API traffic and protect data integrity.\n- Monitoring and Logging: Continuously monitoring API usage and logging activities to detect suspicious behavior or potential security incidents. This enables quick response and mitigation of security threats.\n- Regular Updates and Patching: Keeping APIs and their underlying infrastructure up-to-date with the latest security patches to address known vulnerabilities.\n- API Security Testing: Conducting thorough security testing to identify and fix vulnerabilities in the API design and implementation.\n- Access Control: Implementing fine-grained access control policies to restrict API access to specific IP addresses, geographic locations, or trusted networks.\n\nAPI security is crucial because APIs often expose sensitive data and functionalities, making them attractive targets for hackers. By securing APIs, organizations can protect their data, prevent unauthorized access, and maintain the integrity and availability of their services. It is an essential aspect of overall cybersecurity and is particularly important in the context of the Internet of Things (IoT) and the increasing connectivity between devices and systems. \n\nLet me know if you would like me to elaborate on any of the security strategies mentioned or provide additional information about API security best practices. I'm here to assist you in understanding the various aspects of cybersecurity!",
+          "num_sources": 0,
+          "groundedness": 0.0,
+          "hallucination_risk": 1.0,
+          "answer_relevance": 0.8672146797180176,
+          "context_precision": 0.5,
+          "response_time": 0.0016133785247802734,
+          "success": true
+        },
+        {
+          "question": "How do smart devices communicate?",
+          "answer": "Smart devices, as part of the Internet of Things (IoT), communicate through various connectivity technologies that enable data exchange between devices and servers. Here's an overview of how smart devices typically communicate:\n\n1. Wireless Communication Protocols:\n   - Wi-Fi: Many smart devices use Wi-Fi connectivity to connect to local networks and the internet. Wi-Fi allows devices to transmit and receive data wirelessly over a local area network (LAN).\n   - Bluetooth: Bluetooth is commonly used for short-range wireless communication between devices. It enables direct data exchange between nearby devices, such as smartphones and smart home appliances.\n   - Zigbee and Z-Wave: These are low-power wireless communication protocols often used in home automation systems. They are designed for efficient data transmission over short distances, making them suitable for smart home devices like sensors, lights, and thermostats.\n   - Cellular Networks: Some smart devices, especially those used in industrial or remote applications, may utilize cellular networks (e.g., 4G, 5G) for communication. This allows them to transmit data over long distances and maintain connectivity even in areas without Wi-Fi coverage.\n\n2. Internet Protocols:\n   - TCP/IP (Transmission Control Protocol/Internet Protocol): This is a fundamental protocol suite used for internet communication. Smart devices often use TCP/IP to transmit data packets over the internet, ensuring reliable and ordered delivery.\n   - HTTP/HTTPS (Hypertext Transfer Protocol): These protocols are used for data transfer between web servers and clients. Smart devices may use HTTP or its secure version, HTTPS, to communicate with web-based services and cloud platforms.\n\n3. Cloud Platforms and APIs:\n   - Smart devices often interact with cloud platforms and services to store, process, and analyze data. They use APIs (Application Programming Interfaces) to communicate with these cloud services, allowing for seamless data exchange and remote control of devices.\n   - APIs provide a standardized way for devices to send and receive data, ensuring compatibility and interoperability between different systems and applications.\n\n4. Device-to-Device Communication:\n   - In some cases, smart devices can communicate directly with each other without relying on a central server or cloud platform. This is known as peer-to-peer communication.\n   - For example, in a smart home setup, a smart thermostat might communicate directly with smart lighting systems to adjust lighting based on temperature and occupancy data.\n\nThe communication methods used by smart devices depend on their specific applications, power requirements, and the range of connectivity needed. Ensuring secure and reliable communication is a critical aspect of IoT systems, which is why API security and other cybersecurity measures are essential to protect data during transmission and prevent unauthorized access.",
+          "num_sources": 1,
+          "groundedness": 0.043478260869565216,
+          "hallucination_risk": 0.9565217391304348,
+          "answer_relevance": 0.8134663105010986,
+          "context_precision": 0.5,
+          "response_time": 0.0017175674438476562,
+          "success": true
+        }
+      ],
+      "aggregate_metrics": {
+        "success_rate": 1.0,
+        "avg_groundedness": 0.22119565217391304,
+        "avg_hallucination_risk": 0.7788043478260869,
+        "avg_answer_relevance": 0.7821196675300598,
+        "avg_context_precision": 0.5,
+        "avg_num_sources": 1.0,
+        "num_successful": 5,
+        "num_failed": 0,
+        "response_time_stats": {
+          "mean": 0.0022837638854980467,
+          "median": 0.0020258426666259766,
+          "min": 0.0016133785247802734,
+          "max": 0.0038764476776123047,
+          "stdev": 0.000919619408094945
+        }
+      },
+      "cache_stats": {
+        "enabled": true,
+        "connected": true,
+        "cached_queries": 8,
+        "memory_used_mb": 0.69,
+        "ttl_seconds": 3600
+      },
+      "num_tests": 5
+    }
+  ],
+  "category_analysis": {
+    "baseline": {
+      "num_configs": 1,
+      "best_config": "BASELINE",
+      "best_groundedness": 0.22119565217391304,
+      "avg_groundedness": 0.22119565217391304,
+      "avg_response_time": 0.0022837638854980467
+    }
+  },
+  "comparative_analysis": {
+    "baseline": "BASELINE",
+    "comparisons": []
+  },
+  "recommendations": {
+    "best_overall": {
+      "config": "BASELINE",
+      "reason": "Only baseline configuration was tested",
+      "quality_score": 0.5013261278815891,
+      "response_time": 0.0022837638854980467
+    },
+    "best_quality": {
+      "config": "BASELINE",
+      "reason": "Only baseline configuration was tested",
+      "quality_score": 0.5013261278815891,
+      "response_time": 0.0022837638854980467
+    },
+    "best_speed": {
+      "config": "BASELINE",
+      "reason": "Only baseline configuration was tested",
+      "quality_score": 0.5013261278815891,
+      "response_time": 0.0022837638854980467
+    },
+    "by_category": {
+      "baseline": {
+        "best_config": "BASELINE",
+        "best_score": 0.22119565217391304
+      }
+    }
+  }
+}

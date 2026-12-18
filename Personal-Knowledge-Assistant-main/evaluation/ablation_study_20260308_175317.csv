@@ -1,0 +1,21 @@
+Configuration,Description,Avg_Groundedness_%,Avg_Answer_Relevance_%,Avg_Context_Precision_%,Avg_Hallucination_Risk_%,Avg_Response_Time_sec,Success_Rate_%,Total_Tests,Successful_Tests,Failed_Tests
+BASELINE,Current optimal configuration with all features enabled,7.64,69.49,50.00,92.36,81.86,100.00,8,8,0
+NO_HYBRID_RETRIEVAL,Disable hybrid retrieval - use semantic search only,19.44,72.79,50.00,80.56,8.99,100.00,8,8,0
+BM25_ONLY,Use only BM25 sparse retrieval (alpha=1.0),7.01,72.57,50.00,92.99,27.43,100.00,8,8,0
+ALPHA_10,"Hybrid retrieval with alpha=0.1 (BM25=10%, Semantic=90%)",19.33,72.81,50.00,80.67,13.42,100.00,8,8,0
+ALPHA_30,"Hybrid retrieval with alpha=0.3 (BM25=30%, Semantic=70%)",12.95,71.65,50.00,87.05,9.14,100.00,8,8,0
+ALPHA_50,"Hybrid retrieval with alpha=0.5 (BM25=50%, Semantic=50%)",16.23,71.43,50.00,83.77,17.38,100.00,8,8,0
+ALPHA_70,"Hybrid retrieval with alpha=0.7 (BM25=70%, Semantic=30%)",6.76,72.59,50.00,93.24,9.01,100.00,8,8,0
+ALPHA_90,"Hybrid retrieval with alpha=0.9 (BM25=90%, Semantic=10%)",5.07,75.29,50.00,94.93,7.17,100.00,8,8,0
+TOP_K_1,Retrieve top 1 documents instead of baseline,12.29,71.50,50.00,87.71,30.51,100.00,8,8,0
+TOP_K_3,Retrieve top 3 documents instead of baseline,15.22,72.57,50.00,84.78,48.99,100.00,8,8,0
+TOP_K_5,Retrieve top 5 documents instead of baseline,15.96,72.20,50.00,84.04,18.70,100.00,8,8,0
+TOP_K_10,Retrieve top 10 documents instead of baseline,15.75,74.94,50.00,84.25,8.37,100.00,8,8,0
+CHUNK_250,Chunk size of 250 tokens,14.97,73.26,50.00,85.03,10.57,100.00,8,8,0
+CHUNK_500,Chunk size of 500 tokens,10.87,70.29,50.00,89.13,46.94,100.00,8,8,0
+CHUNK_750,Chunk size of 750 tokens,11.33,72.59,50.00,88.67,36.60,100.00,8,8,0
+CHUNK_1000,Chunk size of 1000 tokens,13.85,73.95,50.00,86.15,29.22,100.00,8,8,0
+NO_REFLECTION,Disable self-reflection feature,20.81,62.04,50.00,79.19,77.97,100.00,8,8,0
+WITH_REFLECTION,Enable self-reflection feature,14.93,72.98,50.00,85.07,31.48,100.00,8,8,0
+WITH_DOC_PRIOR,Enable document prior weighting P(D),13.54,73.54,50.00,86.46,15.18,100.00,8,8,0
+MINIMAL,"Minimal configuration - no hybrid, no reflection, top-1, small chunks",19.32,70.50,50.00,80.68,10.66,100.00,8,8,0

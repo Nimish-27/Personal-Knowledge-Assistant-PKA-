@@ -1,0 +1,2 @@
+Config Name,Category,Groundedness,Relevance,Precision,Avg Response Time (s),Success Rate,Quality Score
+BASELINE,baseline,0.221,0.782,0.500,0.002,1.000,0.501

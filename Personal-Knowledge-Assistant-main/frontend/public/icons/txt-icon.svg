@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Document with folded corner -->
+  <path d="M96 64h256v80h80v320H96V64z" fill="#F5F5F5" stroke="#000" stroke-width="12"/>
+  <path d="M352 64v80h80L352 64z" fill="#E0E0E0" stroke="#000" stroke-width="8"/>
+  
+  <!-- Text lines on document -->
+  <line x1="140" y1="200" x2="372" y2="200" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <line x1="140" y1="260" x2="372" y2="260" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <line x1="140" y1="320" x2="300" y2="320" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- TXT banner -->
+  <rect x="80" y="380" width="352" height="80" rx="8" fill="#00BCD4" stroke="#000" stroke-width="12"/>
+  
+  <!-- TXT text -->
+  <text x="256" y="438" font-family="Arial, sans-serif" font-size="56" font-weight="bold" fill="#000" text-anchor="middle">TXT</text>
+</svg>
