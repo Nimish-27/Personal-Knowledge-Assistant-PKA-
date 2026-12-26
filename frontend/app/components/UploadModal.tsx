@@ -171,24 +171,22 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }: Upload
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4"
         onClick={handleClose}
       >
         <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
+          initial={{ scale: 0.98, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.9, opacity: 0 }}
+          exit={{ scale: 0.98, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl shadow-2xl border border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          className="bg-slate-900 rounded-2xl shadow-lg border border-slate-700 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         >
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-slate-700">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                <Upload className="w-5 h-5 text-white" />
-              </div>
+              <Upload className="w-5 h-5 text-slate-400" />
               <div>
-                <h2 className="text-xl font-bold text-white">Add Knowledge</h2>
+                <h2 className="text-xl font-bold text-white">Add knowledge</h2>
                 <p className="text-sm text-slate-400">Upload documents to your knowledge base</p>
               </div>
             </div>
@@ -292,7 +290,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }: Upload
                   <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <div className="text-green-400 font-medium mb-1">
-                      Processing Complete!
+                      Document added
                     </div>
                     {uploadResult && (
                       <div className="text-sm text-green-300/80 space-y-1">
@@ -315,7 +313,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }: Upload
                 <div className="flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <div className="text-red-400 font-medium mb-1">Upload Failed</div>
+                    <div className="text-red-400 font-medium mb-1">Upload failed</div>
                     <div className="text-sm text-red-300/80">{errorMessage}</div>
                   </div>
                 </div>
@@ -335,7 +333,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }: Upload
             <button
               onClick={handleUpload}
               disabled={!selectedFile || uploading || uploadStatus === 'success'}
-              className="px-6 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium hover:from-blue-700 hover:to-purple-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="px-6 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               {uploading ? (
                 <>

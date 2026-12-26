@@ -4,8 +4,6 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   ArrowUp,
-  Sparkles, 
-  Brain,
   Loader2,
   FileText,
   Trash2,
@@ -661,15 +659,6 @@ function Dashboard({ user }: { user: AuthUser }) {
     <div className={`h-screen flex overflow-hidden transition-colors duration-300 ${
       isDarkMode ? 'bg-slate-950' : 'bg-gray-50'
     }`}>
-      {/* Animated Background */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className={`absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl animate-pulse ${
-          isDarkMode ? 'bg-blue-500/10' : 'bg-blue-400/20'
-        }`}></div>
-        <div className={`absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl animate-pulse delay-1000 ${
-          isDarkMode ? 'bg-cyan-500/10' : 'bg-cyan-400/20'
-        }`}></div>
-      </div>
 
       {/* Sidebar */}
       {sidebarOpen && (
@@ -686,17 +675,15 @@ function Dashboard({ user }: { user: AuthUser }) {
             initial={{ x: -320 }}
             animate={{ x: 0 }}
             exit={{ x: -320 }}
-            transition={{ type: 'spring', damping: 20 }}
-            className={`fixed inset-y-0 left-0 z-30 flex w-[272px] flex-col border-r shadow-xl md:relative md:z-10 md:shadow-none ${
+            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+            className={`fixed inset-y-0 left-0 z-30 flex w-[272px] flex-col border-r shadow-lg md:relative md:z-10 md:shadow-none ${
               isDarkMode ? 'bg-slate-900/50 border-slate-700/50' : 'bg-white/80 border-gray-200'
             }`}
           >
             <div className={`flex items-center gap-2 px-4 pb-3 pt-5 ${
               isDarkMode ? 'text-slate-100' : 'text-slate-900'
             }`}>
-              <span className="grid h-[30px] w-[30px] place-items-center rounded-lg bg-blue-600 text-white">
-                <Brain className="h-4 w-4" />
-              </span>
+              <BookOpen className={`h-5 w-5 ${isDarkMode ? 'text-blue-300' : 'text-blue-600'}`} />
               <span className="text-base font-bold">Knowledge Assistant</span>
             </div>
             <div className="px-3 pb-2">
@@ -787,7 +774,7 @@ function Dashboard({ user }: { user: AuthUser }) {
                   }`}
                 >
                   <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                    isDarkMode ? 'bg-purple-500/20 text-purple-300' : 'bg-purple-100 text-purple-700'
+                    isDarkMode ? 'bg-slate-800 text-slate-200' : 'bg-slate-200 text-slate-700'
                   }`}>
                     {getDisplayName(user).charAt(0).toUpperCase()}
                   </div>
@@ -838,7 +825,7 @@ function Dashboard({ user }: { user: AuthUser }) {
                 <div
                   role="menu"
                   aria-label="Account menu"
-                  className={`absolute bottom-full left-2 right-2 z-30 mb-2 rounded-2xl border p-2 shadow-2xl ${
+                  className={`absolute bottom-full left-2 right-2 z-30 mb-2 rounded-2xl border p-2 shadow-lg ${
                     isDarkMode
                       ? 'border-slate-700 bg-slate-900 text-slate-100'
                       : 'border-gray-200 bg-white text-gray-900'
@@ -846,7 +833,7 @@ function Dashboard({ user }: { user: AuthUser }) {
                 >
                   <div className="flex items-center gap-3 px-3 py-3">
                     <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                      isDarkMode ? 'bg-purple-500/20 text-purple-300' : 'bg-purple-100 text-purple-700'
+                      isDarkMode ? 'bg-slate-800 text-slate-200' : 'bg-slate-200 text-slate-700'
                     }`}>
                       {getDisplayName(user).charAt(0).toUpperCase()}
                     </div>
@@ -891,7 +878,7 @@ function Dashboard({ user }: { user: AuthUser }) {
                     }`}
                   >
                     <LogOut className="h-4 w-4" />
-                    {loggingOut ? 'Signing out...' : 'Log out'}
+                    {loggingOut ? 'Signing out…' : 'Log out'}
                   </button>
                 </div>
               )}
@@ -997,10 +984,9 @@ function Dashboard({ user }: { user: AuthUser }) {
                 {messages.map((message, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.3 }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
                     onMouseEnter={() => setHoveredMessage(index)}
                     onMouseLeave={() => setHoveredMessage(null)}
                     className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'} group`}
@@ -1008,12 +994,9 @@ function Dashboard({ user }: { user: AuthUser }) {
                     <div className={`max-w-[80%] ${message.role === 'user' ? 'order-2' : 'order-1'}`}>
                       {message.role === 'assistant' && (
                         <div className="flex items-center space-x-3 mb-3">
-                          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                            <Sparkles className="w-4 h-4 text-white" />
-                          </div>
                           <span className={`text-sm font-medium ${
                             isDarkMode ? 'text-slate-400' : 'text-gray-600'
-                          }`}>AI Assistant</span>
+                          }`}>Answer</span>
                           {message.provider && (
                             <span className={`rounded-md px-2 py-1 text-[10px] ${
                               isDarkMode
@@ -1060,11 +1043,11 @@ function Dashboard({ user }: { user: AuthUser }) {
                           <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="flex items-center space-x-2 mt-4 pt-4 border-t border-slate-700/50"
+                            className="flex items-center space-x-2 mt-4 pt-4 border-t border-slate-500/20"
                           >
                             <button
                               onClick={() => copyToClipboard(message.content, index)}
-                              className="p-2 hover:bg-slate-700/50 rounded-lg transition-colors"
+                              className="p-2 hover:bg-slate-500/15 rounded-lg transition-colors"
                               title="Copy"
                             >
                               {copiedIndex === index ? (
@@ -1121,40 +1104,40 @@ function Dashboard({ user }: { user: AuthUser }) {
                         )}
                         
                         {message.sources && message.sources.length > 0 && (
-                          <details className="mt-4 pt-4 border-t border-slate-700/50">
-                            <summary className="cursor-pointer text-sm text-slate-400 hover:text-blue-400 flex items-center space-x-2 transition-colors">
+                          <details className="mt-4 pt-4 border-t border-slate-500/20">
+                            <summary className="cursor-pointer text-sm text-slate-500 hover:text-blue-500 flex items-center space-x-2 transition-colors">
                               <ChevronDown className="w-4 h-4" />
                               <span className="font-medium">{message.sources.length} source{message.sources.length > 1 ? 's' : ''}</span>
                             </summary>
                             <div className="mt-4 space-y-3">
                               {message.sources.map((source, idx) => (
-                                <motion.div
+                                <div
                                   key={idx}
-                                  initial={{ opacity: 0, x: -20 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{ delay: idx * 0.1 }}
-                                  className="p-4 rounded-xl bg-slate-900/50 border border-slate-700/50 hover:border-blue-500/30 transition-all duration-200"
+                                  className={`rounded-lg border border-l-2 border-l-blue-500 p-4 ${isDarkMode ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-white'}`}
                                 >
                                   <div className="flex items-center justify-between mb-2">
                                     <div className="flex items-center space-x-2">
-                                      <FileText className="w-4 h-4 text-blue-400" />
-                                      <span className="text-sm font-medium text-slate-300">
-                                        {source.title || `${source.source} - ${source.page}`}
+                                      <FileText className="w-4 h-4 text-slate-500" />
+                                      <span className="text-sm font-medium">
+                                        {source.title || source.source}
                                       </span>
+                                      {source.page !== undefined && (
+                                        <span className="font-mono text-xs text-slate-500">p. {source.page}</span>
+                                      )}
                                     </div>
                                     {source.relevance_score && (
-                                      <span className="px-2 py-1 bg-green-500/10 border border-green-500/30 rounded-md text-xs font-medium text-green-400">
+                                      <span className="font-mono text-xs text-slate-500">
                                         {source.relevance_score}
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-sm text-slate-400 leading-relaxed">{source.content}</p>
+                                  <p className="text-sm text-slate-500 leading-relaxed">{source.content}</p>
                                   {source.extraction_method && (
-                                    <div className="mt-2 text-xs text-slate-600">
+                                    <div className="mt-2 text-xs text-slate-500">
                                       Method: {source.extraction_method}
                                     </div>
                                   )}
-                                </motion.div>
+                                </div>
                               ))}
                             </div>
                           </details>
@@ -1187,28 +1170,11 @@ function Dashboard({ user }: { user: AuthUser }) {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="flex items-center space-x-3"
+                  role="status"
+                  className="flex items-center gap-2 text-sm text-slate-500"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center animate-pulse shadow-lg shadow-blue-500/30">
-                    <Loader2 className="w-4 h-4 text-white animate-spin" />
-                  </div>
-                  <div className="flex space-x-1">
-                    <motion.div
-                      animate={{ y: [0, -8, 0] }}
-                      transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
-                      className="w-2 h-2 bg-blue-500 rounded-full"
-                    />
-                    <motion.div
-                      animate={{ y: [0, -8, 0] }}
-                      transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                      className="w-2 h-2 bg-cyan-500 rounded-full"
-                    />
-                    <motion.div
-                      animate={{ y: [0, -8, 0] }}
-                      transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
-                      className="w-2 h-2 bg-blue-500 rounded-full"
-                    />
-                  </div>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Writing an answer
                 </motion.div>
               )}
               
@@ -1221,7 +1187,7 @@ function Dashboard({ user }: { user: AuthUser }) {
         <div className={`border-t px-3 pb-2 pt-2 sm:px-5 sm:pb-3 ${
           isDarkMode 
             ? 'border-slate-700 bg-slate-950' 
-            : 'border-slate-200 bg-[#f6f7fb]'
+            : 'border-slate-200 bg-gray-50'
         }`}>
           <div className="mx-auto max-w-[760px]">
             <div className="relative">
@@ -1315,7 +1281,7 @@ function Dashboard({ user }: { user: AuthUser }) {
                       <div
                         role="listbox"
                         aria-labelledby="model-provider-button"
-                        className={`absolute bottom-full right-0 z-40 mb-2 w-[270px] rounded-xl border p-1.5 shadow-xl ${
+                        className={`absolute bottom-full right-0 z-40 mb-2 w-[270px] rounded-xl border p-1.5 shadow-lg ${
                           isDarkMode
                             ? 'border-slate-700 bg-slate-900'
                             : 'border-slate-200 bg-white'

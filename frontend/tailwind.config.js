@@ -1,46 +1,15 @@
 /** @type {import('tailwindcss').Config} */
+const ramp = (v) => Object.fromEntries([50,100,200,300,400,500,600,700,800,900,950].map((k, i) => [k, v.split(' ')[i]]))
+const graphite = ramp('#f7f7f5 #eeefec #dfe1dd #c6c9c5 #9a9f9c #6e7471 #525855 #3b403e #26292a #1c1f20 #151718')
+const ink = ramp('#eef7f6 #d6ecea #aedbd5 #7cc4bc #3fa69d #1a827b #0f6b66 #0d5753 #0c4643 #0b3a38 #062422')
+
 module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./app/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
-      colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-        },
-      },
-      animation: {
-        'gradient': 'gradient 8s linear infinite',
-        'float': 'float 3s ease-in-out infinite',
-      },
-      keyframes: {
-        gradient: {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center'
-          },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center'
-          },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-      },
+      // blue, cyan and purple all resolve to the single ink accent
+      colors: { slate: graphite, gray: graphite, blue: ink, cyan: ink, purple: ink, primary: ink },
+      fontFamily: { sans: ['var(--font-sans)', 'system-ui', 'sans-serif'] },
     },
   },
   plugins: [],

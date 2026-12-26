@@ -39,9 +39,9 @@ export default function SettingsLayout({
           Back to app
         </button>
 
-        <p className="px-2 text-xs font-medium uppercase tracking-wide text-slate-400">Profile</p>
+        <p className="px-2 text-xs font-medium text-slate-400">Profile</p>
         <div className="mb-7 mt-2 flex items-center gap-3 rounded-lg px-2 py-2">
-          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700">
+          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-700">
             {getDisplayName(user).charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -50,7 +50,7 @@ export default function SettingsLayout({
           </div>
         </div>
 
-        <p className="px-2 text-xs font-medium uppercase tracking-wide text-slate-400">Account</p>
+        <p className="px-2 text-xs font-medium text-slate-400">Account</p>
         <nav className="mt-2" aria-label="Account settings">
           <Link href="/settings/account" className={navClass('account')}>
             <CircleUserRound className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default function SettingsLayout({
           </Link>
         </nav>
 
-        <p className="mt-7 px-2 text-xs font-medium uppercase tracking-wide text-slate-400">App</p>
+        <p className="mt-7 px-2 text-xs font-medium text-slate-400">App</p>
         <nav className="mt-2" aria-label="App settings">
           <Link href="/settings/general" className={navClass('general')}>
             <Settings className="h-4 w-4" />

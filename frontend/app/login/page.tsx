@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import Script from 'next/script'
 import { useRouter } from 'next/navigation'
 import type { AxiosError } from 'axios'
+import { Eye, EyeOff } from 'lucide-react'
 import api from '../../lib/api'
 
 interface GoogleCredentialResponse {
@@ -36,6 +37,8 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false)
   const [googleClientId, setGoogleClientId] = useState('')
   const [googleReady, setGoogleReady] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -126,14 +129,9 @@ export default function LoginPage() {
           onError={() => setGoogleConfigError('Google sign-in could not be loaded.')}
         />
       )}
-      <div className="pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-1/4 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
 
-      <section className="relative w-full max-w-md rounded-2xl border border-slate-700/70 bg-slate-900/90 p-8 shadow-2xl shadow-blue-950/40">
+      <section className="relative w-full max-w-md rounded-2xl border border-slate-700/70 bg-slate-900/90 p-8">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-xl font-bold shadow-lg shadow-blue-500/30">
-            PK
-          </div>
           <h1 className="text-2xl font-bold">Personal Knowledge Assistant</h1>
           <p className="mt-2 text-sm text-slate-400">
             {mode === 'login' ? 'Sign in to continue to your workspace.' : 'Create an account to start your private workspace.'}
@@ -173,33 +171,55 @@ export default function LoginPage() {
           </div>
           <div>
             <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-300">Password</label>
-            <input
-              id="password"
-              type="password"
-              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-              required
-              minLength={mode === 'signup' ? 8 : 1}
-              maxLength={128}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                required
+                minLength={mode === 'signup' ? 8 : 1}
+                maxLength={128}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 pr-11 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-controls="password"
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition hover:text-white"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             {mode === 'signup' && <p className="mt-1 text-xs text-slate-500">Use at least 8 characters.</p>}
           </div>
           {mode === 'signup' && (
             <div>
               <label htmlFor="password-confirm" className="mb-1.5 block text-sm font-medium text-slate-300">Confirm password</label>
-              <input
-                id="password-confirm"
-                type="password"
-                autoComplete="new-password"
-                required
-                minLength={8}
-                maxLength={128}
-                value={passwordConfirm}
-                onChange={(event) => setPasswordConfirm(event.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-              />
+              <div className="relative">
+                <input
+                  id="password-confirm"
+                  type={showPasswordConfirm ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  required
+                  minLength={8}
+                  maxLength={128}
+                  value={passwordConfirm}
+                  onChange={(event) => setPasswordConfirm(event.target.value)}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 pr-11 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordConfirm((visible) => !visible)}
+                  aria-label={showPasswordConfirm ? 'Hide password confirmation' : 'Show password confirmation'}
+                  aria-controls="password-confirm"
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition hover:text-white"
+                >
+                  {showPasswordConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
           )}
           {error && <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
@@ -212,9 +232,9 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-wider text-slate-500">
+        <div className="my-6 flex items-center gap-3 text-xs text-slate-500">
           <span className="h-px flex-1 bg-slate-700" />
-          or continue with
+          Or continue with
           <span className="h-px flex-1 bg-slate-700" />
         </div>
         {googleClientId ? (
